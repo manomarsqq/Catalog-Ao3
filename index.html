@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Catalog for AO3</title>
+<style>
+/* Builder page: editor on the left, AO3 preview and code on the right; one column on phones. */
+:root {
+  --bg: #ebebe8; --panel: #ffffff; --panel-2: #f6f6f4; --ink: #1c1a17; --muted: #675f54; --line: #d4d4cf;
+  --accent: #1d2a5c; --accent-ink: #ffffff; --ok: #1d7a3b; --bad: #b3261e;
+  --f-body: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --f-mono: ui-monospace, Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0f0e0c; --panel: #191714; --panel-2: #221f1b; --ink: #eee9e0; --muted: #a69d90; --line: #37322b;
+    --accent: #ffd02e; --accent-ink: #1b1a10; --ok: #6fd38e; --bad: #ff8f85; color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+.page { max-width: 1440px; margin: 0 auto; padding: 20px 16px 48px; display: grid; gap: 16px; }
+.page > * { min-width: 0; }
+.top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; }
+.top h1 { margin: 0; font-size: 30px; line-height: 1.1; font-weight: 700; letter-spacing: -0.01em; }
+.top h1 span { color: var(--accent); }
+.top-sub { margin: 6px 0 0; color: var(--muted); max-width: 66ch; }
+.top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.panel h2 { margin: 0 0 10px; font-size: 18px; display: flex; align-items: center; gap: 10px; }
+.step-no { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 700; flex: none; }
+.panel ol { margin: 0 0 12px; padding-left: 20px; }
+.panel ol li { margin-bottom: 2px; }
+.hint { color: var(--muted); font-size: 13.5px; margin: 0; }
+.hint.ok { color: var(--ok); }
+.hint.bad { color: var(--bad); }
+.hint code { font: 12.5px var(--f-mono); background: var(--panel-2); padding: 1px 4px; border-radius: 4px; }
+.btn, .btn-ghost, .btn-small { font: 600 14px/1 var(--f-body); border-radius: 8px; cursor: pointer; padding: 10px 14px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-ink); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn-ghost:hover, .btn-small:hover { border-color: var(--muted); }
+.btn-ghost.danger { color: var(--bad); }
+.btn-small { padding: 7px 10px; font-size: 13px; background: var(--panel-2); color: var(--ink); border-color: var(--line); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.status { font-size: 13.5px; color: var(--ok); }
+.field { display: grid; gap: 3px; min-width: 0; align-content: start; }
+.field > label { font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.ed input[type=text], .ed input[type=url], .ed select, .ed textarea, textarea.code, textarea.paste {
+  width: 100%; font: 14px/1.4 var(--f-body); color: var(--ink); background: var(--panel-2); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px;
+}
+.ed input:focus, .ed select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
+textarea { resize: vertical; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 10px; }
+.wide { grid-column: 1 / -1; }
+.check { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; cursor: pointer; }
+.check input { width: 16px; height: 16px; accent-color: var(--accent); margin: 0; }
+.panel > details > summary { cursor: pointer; font-weight: 600; font-size: 14px; margin-top: 10px; }
+textarea.code { font: 12.5px/1.45 var(--f-mono); min-height: 150px; margin-top: 10px; white-space: pre; overflow: auto; }
+textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 16px; align-items: start; }
+.col-right { display: grid; gap: 16px; min-width: 0; }
+.items { display: grid; gap: 10px; margin: 12px 0; }
+.it { border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 9px; padding: 10px; background: var(--panel); display: grid; gap: 8px; min-width: 0; }
+.it-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-weight: 600; font-size: 14px; }
+.it-tools { margin-left: auto; display: flex; gap: 4px; }
+.icon-btn { width: 30px; height: 30px; display: inline-grid; place-items: center; border-radius: 7px; cursor: pointer; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: 600 15px/1 var(--f-body); padding: 0; }
+.icon-btn:hover { border-color: var(--muted); }
+.icon-btn:disabled { opacity: 0.35; cursor: default; }
+.sub { border: 1px solid var(--line); border-radius: 8px; padding: 9px; background: var(--panel-2); display: grid; gap: 8px; }
+.sub input, .sub select, .sub textarea { background: var(--panel) !important; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; padding: 2px; background: var(--panel-2); }
+.seg button { font: 600 13px/1 var(--f-body); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; background: transparent; color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+[hidden] { display: none !important; }
+.results { display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.results:empty { display: none; }
+.res { text-align: left; font: 13.5px/1.35 var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; cursor: pointer; }
+.res span { color: var(--muted); }
+.res:hover { border-color: var(--muted); }
+.res:disabled { opacity: 0.45; cursor: default; }
+.lines { display: grid; gap: 6px; }
+.ln { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ln > input[type=checkbox] { width: 16px; height: 16px; margin: 0; accent-color: var(--accent); }
+.ed .ln input[type=text] { flex: 1 1 120px; width: auto; min-width: 0; }
+.ed .ln input.price { flex: 0 1 62px; }
+.ed .ln select { flex: 0 1 150px; width: auto; min-width: 0; }
+.btn-small:disabled { opacity: 0.4; cursor: default; }
+/* the preview copies AO3's own page: its font, text size, and paragraph rules */
+.pv-scroll { overflow: auto; border-radius: 8px; border: 1px solid var(--line); margin-top: 10px; }
+.pv-page { background: #ffffff; color: #2a2a2a; font: 16px/1.125 "Lucida Grande", "Lucida Sans Unicode", Verdana, Helvetica, sans-serif; padding: 8px 14px; margin: 0 auto; min-height: 120px; }
+.pv-page.reversi { background: #333333; color: #eeeeee; }
+.pv-page.phone { width: 375px; padding: 8px 10px; }
+#workskin { font-size: 1.08em; line-height: 1.5; padding: 0 0.25em; word-wrap: break-word; position: relative; overflow-x: auto; overflow-y: hidden; }
+#workskin * { box-sizing: content-box; }
+.userstuff p, .userstuff details { margin: 1.286em auto; padding: 0; }
+.userstuff img { max-width: 100%; height: auto; }
+.userstuff hr { width: 33%; margin: 0.875em auto 1.2525em; border: 1px solid; }
+@media (max-width: 980px) { .work { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 981px) { .col-right { position: sticky; top: 12px; max-height: calc(100vh - 24px); overflow: auto; } }
+@media (max-width: 480px) { .panel { padding: 14px 10px; } .pv-page, .pv-page.phone { width: auto; padding: 8px 4px; } }
+</style>
+</head>
+<body>
+
+<!-- The Work Skin and the settings list, kept in step with their files by build.py -->
+<script type="text/plain" id="skin-css">
+/* =====================================================================
+   THE CATALOG: AO3 Work Skin (shop lists, single entries, balances, files)
+
+   HOW TO INSTALL
+   AO3 Dashboard > Skins > My Work Skins > Create Work Skin, paste this
+   whole file, save. Then on your work's Edit page pick it under
+   "Select Work Skin".
+
+   ALREADY HAVE A WORK SKIN ON THAT WORK?
+   A work can only use one. Open the skin you have, paste this file
+   under what's already there and save. Every class here starts with
+   "tof-", so it won't touch your other boxes.
+
+   WHAT'S IN HERE
+   1. The boxes, in the first look: Rental shelf
+   2. The other looks: Glass panel, Terminal, Mail order, Pixel shop
+   3. The file
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. THE BOXES: RENTAL SHELF
+   Spine colours: tof-game red, tof-anime pink, tof-film blue, tof-tv
+   green, tof-book brown, tof-comic orange, tof-tabletop purple.
+   ===================================================================== */
+.tof-shelf, .tof-case, .tof-balance, .tof-file { box-sizing: border-box; margin: 1.6em auto; max-width: 34em; line-height: 1.45; text-align: left; overflow: hidden; }
+.tof-shelf p, .tof-case p, .tof-balance p, .tof-file p { margin: 0; padding: 0; text-indent: 0; text-align: left; }
+.tof-sep { display: none; }
+
+.tof-shelf, .tof-case { background-color: #f3ead2; color: #2b2118; border: 1px solid #141d42; font-family: "Courier New", Courier, monospace; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); }
+
+/* the sign over the shelf, with his balance on it */
+.tof-sign, .tof-balance { background-color: #1d2a5c; color: #ffffff; font-family: Arial, Helvetica, sans-serif; }
+.tof-sign { padding: 0.7em 1em 0.75em; border-bottom: 5px solid #ffd02e; }
+.tof-sign .tof-title { color: #ffd02e; font-size: 1.5em; line-height: 1.15; font-weight: bold; font-style: italic; letter-spacing: 0.03em; text-transform: uppercase; }
+.tof-points { display: flex; flex-wrap: wrap; column-gap: 1.6em; font-size: 0.92em; }
+.tof-sign .tof-points { margin-top: 0.3em; }
+.tof-points strong { color: #ffd02e; font-size: 1.15em; }
+.tof-balance { display: table; max-width: 100%; padding: 0.55em 1.1em; border-top: 4px solid #ffd02e; }
+.tof-balance .tof-points { justify-content: center; }
+
+/* one tape on the shelf */
+.tof-tape { position: relative; padding: 0.75em 1em 0.8em 2.1em; border-top: 1px solid #b9a77c; }
+.tof-tape::before { content: ""; position: absolute; top: 0; bottom: 0; left: 0; width: 1.1em; background-color: #555555; background-image: linear-gradient(180deg, transparent 0, transparent 0.5em, rgba(255, 255, 255, 0.75) 0.5em, rgba(255, 255, 255, 0.75) 0.7em, transparent 0.7em, transparent 0.9em, rgba(255, 255, 255, 0.75) 0.9em, rgba(255, 255, 255, 0.75) 1em, transparent 1em); border-right: 1px solid #2b2118; }
+.tof-name { font-size: 1.15em; line-height: 1.25; font-weight: bold; }
+.tof-kind { color: #665536; font-size: 0.85em; }
+.tof-line { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1em; font-size: 0.95em; }
+.tof-shelf .tof-line, .tof-case .tof-line { margin-top: 0.3em; padding-top: 0.3em; border-top: 1px dashed #b9a77c; }
+.tof-price { margin-left: auto; font-weight: bold; }
+.tof-owned { margin-left: auto; padding: 0 0.5em; border: 2px solid #a3231a; border-radius: 3px; color: #a3231a; font-family: Arial, Helvetica, sans-serif; font-weight: bold; letter-spacing: 0.1em; text-transform: uppercase; transform: rotate(-3deg); }
+
+.tof-game::before { background-color: #b5302a; }
+.tof-anime::before { background-color: #c2457f; }
+.tof-film::before { background-color: #23599c; }
+.tof-tv::before { background-color: #26795b; }
+.tof-book::before { background-color: #7a4a23; }
+.tof-comic::before { background-color: #c96a12; }
+.tof-tabletop::before { background-color: #643c96; }
+
+/* one setting off the shelf: the back of the box */
+.tof-case { position: relative; border: 5px solid #17171a; border-radius: 6px; padding: 1.5em 1.2em 1em; }
+.tof-case::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 0.7em; }
+.tof-case .tof-name { font-family: Arial, Helvetica, sans-serif; font-size: 1.5em; }
+.tof-case .tof-blurb { margin: 0.6em 0 0.8em; }
+.tof-case::after { content: ""; display: block; width: 7em; height: 1.9em; margin: 1.1em 0 0 auto; background-image: repeating-linear-gradient(90deg, #2b2118 0, #2b2118 2px, transparent 2px, transparent 5px, #2b2118 5px, #2b2118 6px, transparent 6px, transparent 8px); }
+
+
+/* =====================================================================
+   2. THE OTHER LOOKS
+   ===================================================================== */
+.tof-l-glass.tof-case::after, .tof-l-term.tof-case::after, .tof-l-mail.tof-case::after, .tof-l-pixel.tof-case::after { display: none; }
+
+/* ---------- Glass panel: a window only they can see ---------- */
+.tof-l-glass { background-color: #0c1a2c; background-image: linear-gradient(180deg, #14304c 0%, #0c1a2c 45%, #091320 100%); color: #dceefa; border: 1px solid #3f7fa8; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.35); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-glass .tof-sign { background-color: rgba(127, 214, 255, 0.13); border-bottom: 1px solid #3f7fa8; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-glass .tof-sign .tof-title { color: #ffffff; font-size: 1.3em; font-style: normal; font-weight: 600; letter-spacing: 0.02em; text-transform: none; }
+.tof-l-glass .tof-points { color: #a9c9dd; }
+.tof-l-glass .tof-points strong { color: #7fd6ff; }
+.tof-l-glass .tof-tape { padding-left: 1.3em; border-top-color: #24506e; }
+.tof-l-glass .tof-tape::before { width: 4px; background-image: none; border-right: 0; filter: brightness(150%); }
+.tof-l-glass .tof-name { color: #ffffff; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-weight: 600; }
+.tof-l-glass .tof-kind { color: #8dbcd6; }
+.tof-l-glass .tof-line { border-top: 1px solid #1d4159; }
+.tof-l-glass .tof-price { color: #a9e3ff; font-weight: 600; }
+.tof-l-glass .tof-owned { border: 1px solid #74e08a; color: #74e08a; border-radius: 2px; font-size: 0.85em; transform: none; }
+.tof-l-glass.tof-case::before { height: 4px; filter: brightness(150%); }
+.tof-l-glass.tof-balance { border: 1px solid #3f7fa8; }
+
+/* ---------- Terminal: green phosphor on black ---------- */
+.tof-l-term { background-color: #070c08; background-image: repeating-linear-gradient(180deg, rgba(61, 220, 132, 0.07) 0, rgba(61, 220, 132, 0.07) 1px, transparent 1px, transparent 4px); color: #4fe394; border: 2px solid #35b56f; border-radius: 8px; box-shadow: 0 0 12px rgba(61, 220, 132, 0.4); font-family: "Courier New", Courier, monospace; }
+.tof-l-term .tof-sign { background-color: #35b56f; color: #04140a; border-bottom: 0; font-family: "Courier New", Courier, monospace; }
+.tof-l-term .tof-sign .tof-title { color: #04140a; font-size: 1.2em; font-style: normal; letter-spacing: 0.14em; }
+.tof-l-term .tof-sign .tof-points strong { color: #04140a; }
+.tof-l-term .tof-points strong { color: #c6ffde; }
+.tof-l-term .tof-tape { padding-left: 1em; border-top: 1px dashed #2a7d50; }
+.tof-l-term .tof-tape::before, .tof-l-term.tof-case::before { display: none; }
+.tof-l-term .tof-name { color: #c6ffde; font-family: "Courier New", Courier, monospace; font-size: 1.15em; }
+.tof-l-term .tof-name::before { content: "\00BB  "; }
+.tof-l-term .tof-kind { color: #3fbf79; }
+.tof-l-term .tof-line { border-top: 1px dotted #2a7d50; }
+.tof-l-term .tof-price { color: #c6ffde; }
+.tof-l-term .tof-owned { padding: 0 0.6em; background-color: #35b56f; border: 0; border-radius: 0; color: #04140a; font-family: "Courier New", Courier, monospace; transform: none; }
+.tof-l-term.tof-balance { border: 2px solid #35b56f; }
+
+/* ---------- Mail order: a printed page, two entries across ---------- */
+.tof-l-mail { background-color: #fbf8ee; color: #221d18; border: 1px solid #c9c0a8; border-radius: 0; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-mail.tof-shelf { max-width: 46em; display: flex; flex-wrap: wrap; padding: 0 1em 0.8em; }
+.tof-l-mail .tof-sign { flex: 1 1 100%; box-sizing: border-box; padding: 0.9em 0 0.6em; background-color: transparent; color: #221d18; border-bottom: 4px double #a8261c; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-mail .tof-sign .tof-title { color: #a8261c; text-align: center; font-size: 1.9em; font-style: normal; letter-spacing: 0.01em; text-transform: none; }
+.tof-l-mail .tof-points { justify-content: center; font-style: italic; }
+.tof-l-mail .tof-points strong { color: #a8261c; font-style: normal; }
+.tof-l-mail .tof-tape { flex: 1 1 15.5em; box-sizing: border-box; min-width: 0; margin: 0.8em 0.5em 0; padding: 0.7em 0 0; border-top: 0; }
+.tof-l-mail .tof-tape::before { right: 0; bottom: auto; width: auto; height: 4px; background-image: none; border-right: 0; }
+.tof-l-mail .tof-name { font-family: Georgia, "Times New Roman", Times, serif; font-size: 1.2em; }
+.tof-l-mail .tof-kind { color: #6b6050; font-style: italic; }
+.tof-l-mail .tof-line { border-top: 1px dotted #8f8573; }
+.tof-l-mail .tof-price { color: #a8261c; }
+.tof-l-mail .tof-owned { border: 1px solid #221d18; border-radius: 0; color: #221d18; font-size: 0.8em; transform: none; }
+.tof-l-mail.tof-case::before { height: 5px; }
+.tof-l-mail.tof-balance { border: 4px double #a8261c; }
+
+/* ---------- Pixel shop: the weapon store in an old RPG ---------- */
+.tof-l-pixel { background-color: #14147a; background-image: linear-gradient(180deg, #2424a8 0%, #14147a 50%, #0a0a4c 100%); color: #ffffff; border: 4px solid #f4f4f4; border-radius: 8px; box-shadow: 0 0 0 2px #14143c; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-pixel .tof-sign { background-color: transparent; border-bottom: 3px solid #f4f4f4; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-pixel .tof-sign .tof-title { color: #ffffff; font-size: 1.2em; font-style: normal; text-shadow: 2px 2px 0 #000000; }
+.tof-l-pixel .tof-points strong { color: #ffe45c; }
+.tof-l-pixel .tof-tape { padding-left: 1.9em; border-top: 0; }
+.tof-l-pixel .tof-tape::before { top: 1.05em; bottom: auto; left: 0.9em; width: 0.6em; height: 0.6em; background-image: none; border: 1px solid #ffffff; filter: brightness(150%); }
+.tof-l-pixel .tof-name { font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 1.05em; text-shadow: 2px 2px 0 #000000; }
+.tof-l-pixel .tof-kind { color: #b9c4ff; }
+.tof-l-pixel .tof-line { border-top: 0; padding-top: 0; }
+.tof-l-pixel .tof-price { color: #ffe45c; font-weight: normal; }
+.tof-l-pixel .tof-owned { padding: 0; border: 0; color: #a3a9d6; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-weight: normal; letter-spacing: 0; transform: none; }
+.tof-l-pixel.tof-case::before { display: none; }
+.tof-l-pixel.tof-balance { border: 4px solid #f4f4f4; }
+
+
+/* =====================================================================
+   3. THE FILE
+   ===================================================================== */
+.tof-file { padding: 1.1em 1.3em 1.3em; background-color: #f5f4ef; color: #1f1f1d; border: 1px solid #a9a79c; border-top: 6px solid #3c4a5a; font-family: "Courier New", Courier, monospace; font-size: 0.95em; }
+.tof-file .tof-filehead { margin-bottom: 0.8em; padding-bottom: 0.5em; border-bottom: 2px solid #1f1f1d; font-weight: bold; letter-spacing: 0.06em; text-transform: uppercase; }
+.tof-file .tof-field { display: flex; flex-wrap: wrap; column-gap: 1em; padding: 0.15em 0; }
+.tof-file .tof-key { flex: 0 0 9.5em; color: #55534a; }
+.tof-file .tof-val { flex: 1 1 11em; font-weight: bold; }
+.tof-file .tof-note { margin-top: 0.9em; }
+</script>
+<script type="application/json" id="settings">[{"name":"86","medium":"Anime","blurb":"Autonomous war drones, spider-legged mechs, and the neural links that let pilots share senses in combat.","lines":[{"n":"Legion","p":20,"c":"cp"},{"n":"Feldreß & Support","p":10,"c":"cp"},{"n":"Tech Tree","p":60,"c":"tt"}]},{"name":"Alien & Predator","medium":"Film","blurb":"Weyland-Yutani synthetics and colonial marine kit on one side; Yautja cloaks, plasmacasters and wrist-blades on the other.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Altered Carbon","medium":"Book","blurb":"Cortical stacks, resleeving, and death as an inconvenience for the rich.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Anthem","medium":"Game","blurb":"Javelin exosuits: flight, shields, and elemental weapons in a flying suit of armour.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Ar Tonelico","medium":"Game","blurb":"Song magic: Reyvateils who turn song into power, and the towers that amplify it.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Song Magic","p":30,"c":"cp"}]},{"name":"Arcanum","medium":"Game","blurb":"Steam engines versus magic, in a world where the two actively interfere with each other.","lines":[{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Magick","p":25,"c":"cp"}]},{"name":"Archer","medium":"TV","blurb":"Spy gadgets, Krieger's lab, and the absurd arsenal of ISIS (the spy agency).","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Arknights","medium":"Game","blurb":"Originium: a crystal that powers civilisation, fuels Arts, and infects the people who touch it.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Arts","p":20,"c":"cp"}]},{"name":"Armored Core","medium":"Game","blurb":"Fully customisable mechs built from interchangeable parts, for mercenary work.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Armored Trooper Votoms","medium":"Anime","blurb":"Armored Troopers: small, cheap, disposable mechs. The infantry of mechs.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Assassin's Creed","medium":"Game","blurb":"The Animus (genetic memory), and the Isu's Pieces of Eden.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Astral Chain","medium":"Game","blurb":"Legions: chained chimeras bound to officers, fighting creatures from another dimension.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Atomic Heart","medium":"Game","blurb":"Polymer, Soviet robotics, and a neural network called Kollektiv.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Attack on Titan","medium":"Anime","blurb":"ODM gear for three-dimensional movement, and the Titan serum that turns people into giants.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Barotrauma","medium":"Game","blurb":"Submarines on Europa's ice ocean, crewed by people who have to keep everything running.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Battletech","medium":"Tabletop","blurb":"BattleMechs, fusion engines, myomer muscle and Kearny-Fuchida jump drives.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Ben 10","medium":"TV","blurb":"The Omnitrix, Galvan super-science, and Plumber tech.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Blade Runner","medium":"Film","blurb":"Replicants: engineered humans stronger and faster than the real thing, with implanted memories.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Borderlands","medium":"Game","blurb":"Digistruct, New-U respawn stations, and a billion guns from rival manufacturers.","lines":[{"n":"Hyperion","p":5,"c":"cp"},{"n":"Atlas","p":10,"c":"cp"},{"n":"Jakobs","p":5,"c":"cp"},{"n":"Vladof","p":5,"c":"cp"},{"n":"Dahl","p":5,"c":"cp"},{"n":"Eridian","p":20,"c":"cp"},{"n":"Maliwan","p":10,"c":"cp"},{"n":"Tediore","p":5,"c":"cp"},{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Brave New World","medium":"Book","blurb":"Hatcheries, conditioning, and soma.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Call of Duty","medium":"Game","blurb":"Modern and near-future military kit: exosuits, drones, killstreaks and advanced optics.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Code Geass","medium":"Anime","blurb":"Knightmare Frames, Sakuradite and Geass.","lines":[{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Geass","p":40,"c":"cp"}]},{"name":"Code Vein","medium":"Game","blurb":"BOR parasites, Blood Codes and immortal Revenants.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Command and Conquer","medium":"Game","blurb":"Tiberium, superweapons, Tesla coils and chronosphere teleportation.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Crysis","medium":"Game","blurb":"The Nanosuit: armour, cloak, strength and speed in one suit that bonds to its wearer.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Cthulhutech","medium":"TTRPG","blurb":"Arcanotech, D-engines, Engels, and everything the Mythos can do to a mind.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Cyberpunk 2077","medium":"Game","blurb":"Cyberware, netrunning, and smart weapons.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Dark Sector","medium":"Game","blurb":"The Technocyte virus and the Glaive.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Darling in the Franxx","medium":"Anime","blurb":"Franxx: bio-mechs piloted by a boy-girl pair, fighting Klaxosaurs.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Dead Space","medium":"Game","blurb":"Engineering tools as weapons, RIG suits, stasis, kinesis, and the Markers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Deathloop","medium":"Game","blurb":"Time loops, the anomaly that sustains them, and Slabs that grant powers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Deep Rock Galactic","medium":"Game","blurb":"Mining, drop pods, and very sturdy dwarves.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Degenesis","medium":"TTRPG","blurb":"Post-apocalyptic survival tech and the Primer: an alien biology remaking Europe and Africa.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Destiny","medium":"Game","blurb":"Golden Age tech, Ghosts, and the Light.","lines":[{"n":"Tech Tree","p":200,"c":"tt"},{"n":"The Light","p":60,"c":"cp"}]},{"name":"Detroit: Become Human","medium":"Game","blurb":"Androids indistinguishable from people, and the software that lets them become deviant.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Deus Ex","medium":"Game","blurb":"Mechanical augmentation, nanotech augmentation, robotics and weapons.","lines":[{"n":"Augmentation","p":5,"c":"cp"},{"n":"Robotics","p":5,"c":"cp"},{"n":"Weapons","p":5,"c":"cp"},{"n":"Tech Tree","p":30,"c":"tt"}]},{"name":"Digimon","medium":"Anime","blurb":"Digital life, Digivices, and the Digital World.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Dino Crisis","medium":"Game","blurb":"Third Energy, and a time-rift experiment that pulled dinosaurs into the present.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"District 9","medium":"Film","blurb":"Prawn exosuits, DNA-locked weapons, and the fluid that turns humans into Prawns.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Dragonball","medium":"Anime","blurb":"Capsule Corp capsules, scouters, androids, and time machines.","lines":[{"n":"Tech Tree","p":200,"c":"tt"},{"n":"Ki","p":40,"c":"cp"}]},{"name":"E.Y.E. Divine Cybermancy","medium":"Game","blurb":"Cybermancy: cyber-implants plus psychic powers, for warrior-monks.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Psi powers","p":25,"c":"cp"}]},{"name":"Eclipse Phase","medium":"TTRPG","blurb":"Transhumanism: backups, swappable bodies (\"morphs\"), nanofabrication and farcasting.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Endless Space 2","medium":"Game","blurb":"Dust: the remains of the Endless, a substance that can do anything.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Eureka 7","medium":"Anime","blurb":"LFOs, ref-boarding on trapar waves, and Compac Drives.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Event Horizon","medium":"Film","blurb":"The gravity drive, which folds space, and opened a gate to a hell dimension.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Evolve","medium":"Game","blurb":"Hunter gear built for tracking and killing planet-sized monsters.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"F.E.A.R.","medium":"Game","blurb":"Replica soldiers, telepathic commanders, and Armacham's psychic projects.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Factorio","medium":"Game","blurb":"Automated production lines, logistics robots and rocket silos.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Fallout","medium":"Game","blurb":"Power armour, FEV, energy weapons, Pip-Boys, and retro-futurist everything.","lines":[{"n":"Pre-War","p":5,"c":"cp"},{"n":"Post-War","p":5,"c":"cp"},{"n":"Alien","p":10,"c":"cp"},{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Final Fantasy 10","medium":"Game","blurb":"Machina, spheres, and the Aeons of Spira.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Black and White Magic","p":20,"c":"cp"}]},{"name":"Final Fantasy 12","medium":"Game","blurb":"Airships, nethicite, and the Magicks of Ivalice.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Magicks","p":20,"c":"cp"}]},{"name":"Final Fantasy 14","medium":"Game","blurb":"Allagan super-science and Garlean magitek.","lines":[{"n":"Tech Tree","p":200,"c":"tt"},{"n":"Aetherial magic","p":30,"c":"cp"}]},{"name":"Final Fantasy 7","medium":"Game","blurb":"Mako reactors, Shinra robotics, Materia, and Jenova biology.","lines":[{"n":"Mako Sciences","p":5,"c":"cp"},{"n":"Robotics and Mechanical Engineering","p":5,"c":"cp"},{"n":"Biotechnology","p":5,"c":"cp"},{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Materia magic","p":20,"c":"cp"}]},{"name":"Final Space","medium":"TV","blurb":"Ships, AI companions, and the breach into Final Space.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Fire Emblem","medium":"Game","blurb":"Divine relics, Crests, and the magic of every Fire Emblem continent.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Magic","p":25,"c":"cp"}]},{"name":"Five Nights at Freddy's","medium":"Game","blurb":"Animatronics, Remnant, and haunted engineering.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Fooly Cooly","medium":"Anime","blurb":"Medical Mechanica, N.O. channels, and robots coming out of a kid's head.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Front Mission","medium":"Game","blurb":"Wanzers: realistic, modular walking tanks in near-future wars.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Frostpunk","medium":"Game","blurb":"Steam, heat, and the generator that keeps a city alive at the end of the world.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Futurama","medium":"TV","blurb":"Professor Farnsworth's mad-science inventions: whatever the plot needs, badly built.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Gantz","medium":"Anime","blurb":"The Gantz suits, X-guns, teleportation, and the black sphere that runs the game.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Gears of War","medium":"Game","blurb":"Imulsion, Lancers with chainsaw bayonets, and the Hammer of Dawn.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Geneforge","medium":"Game","blurb":"Living tools, shaped creatures, and canisters that rewrite the user.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Ghost in the Shell","medium":"Anime","blurb":"Full-body cyborgs, cyberbrains, thermoptic camouflage and the Net.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Girls Frontline","medium":"Game","blurb":"T-Dolls: android soldiers with neural cloud backups, each built around a firearm.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Guilty Gear","medium":"Game","blurb":"Magic-science, Gears (bioweapons), and the war they started.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Magic","p":25,"c":"cp"}]},{"name":"Guns of Icarus","medium":"Game","blurb":"Steampunk airships, crew-based combat, and engineering under fire.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Halo","medium":"Game","blurb":"MJOLNIR power armour, slipspace FTL, Covenant plasma, and Forerunner hard light.","lines":[{"n":"UNSC","p":15,"c":"cp"},{"n":"Covenant","p":30,"c":"cp"},{"n":"Forerunners","p":60,"c":"cp"},{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Hardspace: Shipbreaker","medium":"Game","blurb":"Salvage and cutting tools for tearing apart spaceships piece by piece.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Helldivers 2","medium":"Game","blurb":"Super Earth's arsenal: stratagems, orbital strikes, exosuits, and FTL-capable destroyers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Hellgate: London","medium":"Game","blurb":"Templar and Cabalist tech against a demon invasion of London.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Cabalist magic","p":25,"c":"cp"}]},{"name":"Hifi Rush","medium":"Game","blurb":"Cybernetic arms, rhythm-synced combat, and Vandelay's robot workforce.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Homeworld","medium":"Game","blurb":"Hyperspace, motherships, resource harvesting and fleet-scale construction.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Honkai: Star Rail","medium":"Game","blurb":"Genius Society science, Stellarons, and the Astral Express.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Horizon: Zero Dawn","medium":"Game","blurb":"Machines, Cauldrons, terraforming AI, and the Focus.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Hot Wheels","medium":"TV","blurb":"Vehicles, stunt tracks and physics that only works for toys.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Inception","medium":"Film","blurb":"Shared dreaming: the PASIV device, dream architecture and extraction.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Infamous","medium":"Game","blurb":"The Ray Sphere, Conduit activation, Blast Shards, and the Ray Field.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Iron Harvest","medium":"Game","blurb":"Dieselpunk mechs in an alternate 1920s Europe.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"James Cameron's Avatar","medium":"Film","blurb":"AMP suits, avatar bodies and Pandoran biology.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Kaiju No. 8","medium":"Anime","blurb":"Kaiju-derived weapons and suits, and the Defense Force.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Katana Zero","medium":"Game","blurb":"Chronos: a drug that grants precognition, for assassins.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Killing Bites","medium":"Anime","blurb":"Therianthropes: humans fused with animal DNA for underground fights.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Killzone","medium":"Game","blurb":"Petrusite, Helghast armour, and ISA interplanetary war tech.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Knights of Sidonia","medium":"Anime","blurb":"Gardes, Higgs particle drives, and Kabizashi spears.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Lancer","medium":"TTRPG","blurb":"Mechs, printing, and NHPs: non-human persons born from paracausal computation.","lines":[{"n":"Harrison Armory","p":15,"c":"cp"},{"n":"Horus","p":15,"c":"cp"},{"n":"Smith-Shimano Corporo","p":15,"c":"cp"},{"n":"IPS-Northstar","p":15,"c":"cp"},{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Last Exile","medium":"Anime","blurb":"Vanships, claudia units, and the Guild that controls flight.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"League of Legends (Chemtech)","medium":"Game","blurb":"Zaun's Chemtech: shimmer, chemical augmentation and hextech's dirty cousin.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Leviathan Trilogy","medium":"Book","blurb":"Darwinist fabricated beasts versus Clanker walkers, in an alternate World War I.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Lies of P","medium":"Game","blurb":"Ergo, puppets, and the Legion arm.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Lilo and Stitch","medium":"Film","blurb":"Jumba's genetic experiments: 626 of them, each built for one kind of chaos.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Limitless","medium":"Film","blurb":"NZT-48: a pill that unlocks the full brain.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Lost Planet","medium":"Game","blurb":"Vital Suits, thermal energy and the Akrid.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Macross","medium":"Anime","blurb":"Transforming Valkyrie fighters, fold drives, and the power of song.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"MadWorld & Anarchy Reigns","medium":"Game","blurb":"Cybernetic weapons: chainsaw arms and bionic brawlers.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Marvel","medium":"Comic","blurb":"Starktech power armour and Pymtech size-shifting.","lines":[{"n":"Starktech","p":5,"c":"cp"},{"n":"Pymtech","p":5,"c":"cp"},{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Mass Effect","medium":"Game","blurb":"Element zero, mass effect fields, biotics, kinetic barriers, omni-tools, VI/AI and the mass relays.","lines":[{"n":"Human","p":10,"c":"cp"},{"n":"Krogan","p":20,"c":"cp"},{"n":"Asari","p":30,"c":"cp"},{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Biotics","p":20,"c":"cp"}]},{"name":"Megaman Battle Network","medium":"Game","blurb":"NetNavis, PETs and battle chips.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Metal Gear","medium":"Game","blurb":"Stealth tech, cyborgs, nanomachines and Metal Gears.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Mobile Suit Gundam (UC)","medium":"Anime","blurb":"Mobile suits, Minovsky physics, space colonies and Newtypes.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Motorcity","medium":"TV","blurb":"Muscle cars with gadgets, in the undercity beneath a tyrant's utopia.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"My Hero Academia","medium":"Anime","blurb":"Support items, Quirk science and bio-engineering, from UA's support course to the Nomu labs.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Naruto","medium":"Anime","blurb":"Seals, puppets, and the tools of the shinobi world.","lines":[{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Chakra","p":30,"c":"cp"}]},{"name":"Neon Genesis Evangelion","medium":"Anime","blurb":"Evangelions, AT fields, S² engines and the MAGI.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Nier: Automata","medium":"Game","blurb":"Androids, machine lifeforms, pods, and the YoRHa project.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Outlaw Star","medium":"Anime","blurb":"Grapplers, caster guns, and the Outlaw Star ship.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Overwatch","medium":"Game","blurb":"Omnics, hard light, Mercy's resurrection tech, and the tech of every hero.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Pacific Rim","medium":"Film","blurb":"Jaegers, the Drift, and kaiju biology.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Phantom Brigade","medium":"Game","blurb":"Mechs, modular salvage, and a battle computer that shows the next five seconds.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Pokemon","medium":"Game","blurb":"Poké Balls, matter-energy conversion, PC storage, and Porygon.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Portal & Half-Life","medium":"Game","blurb":"Portal guns, gravity guns, HEV suits, and everything Black Mesa and Aperture broke.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Prey","medium":"Game","blurb":"Neuromods, fabricators, recyclers and the GLOO cannon.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Prototype","medium":"Game","blurb":"Blacklight: a virus that consumes people and gives its host their memories, shape and strength.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Raildex","medium":"Anime","blurb":"Esper development, AIM fields, drones and Academy City's science.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Magic","p":30,"c":"cp"}]},{"name":"Rainbow Six Siege","medium":"Game","blurb":"Breaching charges, gadgets and drones.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Rebuild World","medium":"Anime","blurb":"Old World relics: nanomachines, augmented reality and Old World weapons.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Red Faction","medium":"Game","blurb":"Nanotech, mining tools, rail drivers and GeoMod destruction.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Resistance: Fall of Man","medium":"Game","blurb":"Chimeran tech: Bullseye rifles, Augers that shoot through walls, and conversion towers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Rimworld","medium":"Game","blurb":"Mechanoids, archotech, and medicine for any disaster.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Ring of Red","medium":"Game","blurb":"Armoured Fighting Walkers: crewed walking tanks in an alternate post-war Japan.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Risk of Rain","medium":"Game","blurb":"Items and artefacts that stack into godhood, on a planet that gets harder every minute.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"RWBY","medium":"Anime","blurb":"Dust, mechashift weapons, and Aura.","lines":[{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Aura and Semblance","p":25,"c":"cp"}]},{"name":"Satisfactory","medium":"Game","blurb":"Automation, FICSIT, and building a factory across a whole alien planet.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Scarlet Nexus","medium":"Game","blurb":"Psionics, the brain-link (SAS), and the red strings that connect minds.","lines":[{"n":"Tech Tree","p":100,"c":"tt"},{"n":"Psionics","p":30,"c":"cp"}]},{"name":"Serial Experiments Lain","medium":"Anime","blurb":"The Wired, Psyche processors, and the boundary between the network and the world.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Shadowrun","medium":"TTRPG","blurb":"Cyberware, rigger drones and vehicles, weapons and armour, and the Matrix.","lines":[{"n":"Augmentation","p":5,"c":"cp"},{"n":"Drones & Vehicles","p":5,"c":"cp"},{"n":"Weapons and Armor","p":5,"c":"cp"},{"n":"Tech Tree","p":40,"c":"tt"}]},{"name":"Shogo Mobile Armor Division","medium":"Game","blurb":"Mobile Combat Armour (MCAs) and anime mech action.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Signalis","medium":"Game","blurb":"Replikas: android workers with implanted human memories, and an FTL-capable totalitarian state.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Singularity","medium":"Game","blurb":"Element 99 and the Time Manipulation Device.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Slugterra","medium":"TV","blurb":"Slug blasters, elemental slugs that transform when fired, and mecha-beasts.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Soma","medium":"Game","blurb":"Brain scans, structure gel, and the ARK.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Space Engineers","medium":"Game","blurb":"Assembly, refineries, jump drives, gravity generators, and building ships block by block.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Star Fox","medium":"Game","blurb":"Arwings, G-Diffusers, Landmasters and the Great Fox.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Star Wars","medium":"Film","blurb":"Hyperdrives, droids, blasters, lightsabers and the Force.","lines":[{"n":"Tech Tree","p":200,"c":"tt"},{"n":"The Force","p":50,"c":"cp"}]},{"name":"Starbound","medium":"Game","blurb":"Ships, matter manipulators, and a universe of procedurally generated planets.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Starfield","medium":"Game","blurb":"Grav drives, ship building, and the Artifacts that lead to Starborn powers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Starship Troopers","medium":"Film","blurb":"Mobile Infantry power armour, from Heinlein's novel.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Stasis","medium":"Game","blurb":"Cryostasis, the Groomlake's genetic experiments, and the horrors of the Cayne Corporation.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Steamboy","medium":"Anime","blurb":"Steam balls, flying steam castles and Victorian super-engineering.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Stellar Blade","medium":"Game","blurb":"Exospines, Beta and Burst skills, and the Naytiba.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Stellaris","medium":"Game","blurb":"Everything: megastructures, FTL, the Shroud, and every empire's tech tree.","lines":[{"n":"Tech Tree","p":400,"c":"tt"}]},{"name":"Steven Universe","medium":"TV","blurb":"Gem technology: warp pads, injectors, gem ships, and bubbling.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Stormhawks","medium":"TV","blurb":"Sky vehicles, crystals, and the terras of Atmos.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Subnautica","medium":"Game","blurb":"Fabricators, submersibles, underwater bases, and the Precursors' science.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Sunless Seas & Sunless Skies","medium":"Game","blurb":"Zee-craft, sky locomotives, and the strange physics of the Neath and the High Wilderness.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Sword Art Online","medium":"Anime","blurb":"Full-dive VR, the NerveGear, and bottom-up AI.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"System Shock","medium":"Game","blurb":"Cyber-interface implants, cyberspace, SHODAN, and the mutagen that made the Many.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Team Fortress 2","medium":"Game","blurb":"Australium, Medi-guns, sentries and Mann Co.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Terminator","medium":"Film","blurb":"Endoskeletons, living tissue over metal, liquid metal, and time travel.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"The Boys","medium":"TV","blurb":"Compound V: the chemical that makes supes, and the corporation that sells them.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"The Callisto Protocol","medium":"Game","blurb":"The GRP gravity glove, stun batons, and the biophage outbreak.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"The Culture","medium":"Book","blurb":"Minds, post-scarcity, displacement, and General Systems Vehicles.","lines":[{"n":"Tech Tree","p":400,"c":"tt"}]},{"name":"The Expanse","medium":"Book","blurb":"The Epstein drive, the protomolecule, and the hard-SF tech of a colonised solar system.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"The Hunger Games","medium":"Book","blurb":"Capitol tech: hovercraft, force fields, arena control, and muttations.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"The Matrix","medium":"Film","blurb":"Simulation, human batteries, jacking in, and Sentinels.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"The Outer Worlds","medium":"Game","blurb":"Science weapons, corporate colonies, and time-dilation devices.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"The Venture Brothers","medium":"TV","blurb":"Super-science from a family of failing super-scientists.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"The Xeelee Sequence","medium":"Book","blurb":"Far-future physics: Xeelee construction material, starbreakers, and the Ring.","lines":[{"n":"Tech Tree","p":400,"c":"tt"}]},{"name":"Three Body Problem","medium":"Book","blurb":"Sophons, strong-interaction materials, and dark-forest deterrence.","lines":[{"n":"Tech Tree","p":400,"c":"tt"}]},{"name":"Titanfall","medium":"Game","blurb":"Titans, pilot kits, jump kits and neural links between pilot and machine.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Totally Spies","medium":"TV","blurb":"Spy gadgets disguised as compacts, lipsticks and hair dryers.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Trails of Cold Steel","medium":"Game","blurb":"Orbments, orbal technology, and Divine Knights.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Transformers","medium":"Film","blurb":"Cybertronian technology, Energon, and transforming bodies.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Transistor","medium":"Game","blurb":"The Transistor: a sword that absorbs people and wields their functions.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Uglies Series","medium":"Book","blurb":"Pretty surgery, hoverboards, and the Specials.","lines":[{"n":"Tech Tree","p":25,"c":"tt"}]},{"name":"Vanquish","medium":"Game","blurb":"The Augmented Reaction Suit (ARS): rocket-sliding power armour.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Wall-E","medium":"Film","blurb":"Cleaning robots, the Axiom starliner, and hover chairs.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"Warhammer 40k","medium":"Tabletop","blurb":"Everything, grimdark: the Imperium, the Tau, the Eldar, the Necrons, and the Warp behind them all.","lines":[{"n":"Tau","p":40,"c":"cp"},{"n":"Imperium","p":40,"c":"cp"},{"n":"Eldar","p":60,"c":"cp"},{"n":"Necron","p":80,"c":"cp"},{"n":"Tech Tree","p":400,"c":"tt"},{"n":"Psyker powers","p":80,"c":"cp"}]},{"name":"Wolfenstein: The New Order","medium":"Game","blurb":"Da'at Yichud tech, Nazi robotics and super-soldiers.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]},{"name":"XCOM","medium":"Game","blurb":"Reverse-engineering, psionics and gene mods.","lines":[{"n":"XCOM","p":10,"c":"cp"},{"n":"Alien","p":20,"c":"cp"},{"n":"Tech Tree","p":75,"c":"tt"},{"n":"Psionics","p":30,"c":"cp"}]},{"name":"Xenogears","medium":"Game","blurb":"Gears, nanomachines, Solaris, and the Zohar.","lines":[{"n":"Tech Tree","p":200,"c":"tt"}]},{"name":"Xenonauts","medium":"Game","blurb":"Cold War reverse-engineering of alien aircraft and weapons.","lines":[{"n":"Tech Tree","p":50,"c":"tt"}]},{"name":"Youjo Senki","medium":"Anime","blurb":"Computation orbs and aerial mage combat.","lines":[{"n":"Tech Tree","p":50,"c":"tt"},{"n":"Mage aptitude","p":20,"c":"cp"}]},{"name":"Zone of the Enders","medium":"Game","blurb":"Orbital Frames, Metatron, and ADA.","lines":[{"n":"Tech Tree","p":100,"c":"tt"}]}]</script>
+
+<div class="page">
+  <header class="top">
+    <div>
+      <h1><span>The Catalog</span> for AO3</h1>
+      <p class="top-sub">Make the shop your character buys from: a shelf of things with prices, one thing up close, or just their balance. Five looks, and you can rename everything.</p>
+    </div>
+    <div class="top-actions"><button type="button" class="btn-ghost" id="example-btn">Load the example</button><button type="button" class="btn-ghost danger" id="clear-btn">Clear</button></div>
+  </header>
+  <section class="panel">
+    <h2><span class="step-no">1</span> Install the Work Skin (once per work)</h2>
+    <ol>
+      <li>On AO3, go to <b>Dashboard → Skins → My Work Skins → Create Work Skin</b>.</li>
+      <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
+      <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
+    </ol>
+    <p class="hint" style="margin-bottom:10px">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there. All five looks are in it.</p>
+    <div class="bar"><button type="button" class="btn" id="copy-skin">Copy the Work Skin</button><span class="status" id="skin-status" aria-live="polite"></span></div>
+    <details><summary>Show the Work Skin code</summary><textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea></details>
+  </section>
+  <div class="work">
+    <section class="panel ed">
+      <h2><span class="step-no">2</span> Fill it in</h2>
+      <div class="bar"><div class="seg" id="kinds" role="group" aria-label="Kind of box" style="flex-wrap:wrap"></div></div>
+      <div class="bar" id="looks-bar" style="margin-top:8px"><div class="seg" id="looks" role="group" aria-label="Look" style="flex-wrap:wrap"></div></div>
+      <div class="sub" id="top" style="margin-top:12px"></div>
+      <div id="picker" class="sub" style="margin-top:12px">
+        <div class="field"><label for="find">Add from the list</label><input type="text" id="find" placeholder="Type a name, or a word like mechs or stealth" autocomplete="off"></div>
+        <div class="bar"><select id="find-kind" aria-label="Kind" style="width:auto"></select><label class="check"><input type="checkbox" id="find-afford"> Only what they can afford</label><span class="hint" id="find-count" aria-live="polite"></span></div>
+        <div class="results" id="results"></div>
+        <div class="bar"><button type="button" class="btn-small" id="add-own">+ Write your own</button></div>
+      </div>
+      <p class="hint" id="buy-note" aria-live="polite" style="margin-top:10px"></p>
+      <div class="items" id="items"></div>
+      <details>
+        <summary>Load one you already have</summary>
+        <p class="hint" style="margin:8px 0">Paste a box's code, or a whole chapter's HTML.</p>
+        <textarea class="paste" id="paste-in" spellcheck="false" aria-label="Code to load"></textarea>
+        <div class="bar" style="margin-top:8px"><button type="button" class="btn" id="paste-btn">Load it</button><span class="hint" id="paste-status" aria-live="polite"></span><span id="paste-pick"></span></div>
+      </details>
+    </section>
+    <div class="col-right">
+      <section class="panel">
+        <h2>Preview</h2>
+        <div class="bar">
+          <div class="seg" role="group" aria-label="Page colour"><button type="button" data-pv="reversi:off" aria-pressed="true">White page</button><button type="button" data-pv="reversi:on" aria-pressed="false">Reversi (dark)</button></div>
+          <div class="seg" role="group" aria-label="Width"><button type="button" data-pv="phone:off" aria-pressed="true">Computer</button><button type="button" data-pv="phone:on" aria-pressed="false">Phone</button></div>
+          <div class="seg" role="group" aria-label="Work Skin"><button type="button" data-pv="skin:on" aria-pressed="true">Skin on</button><button type="button" data-pv="skin:off" aria-pressed="false">Skin off</button></div>
+        </div>
+        <div class="pv-scroll"><div class="pv-page" id="pv-page"><div id="workskin" class="userstuff" lang="en"></div></div></div>
+        <p class="hint" style="margin-top:8px">"Skin off" is what readers get in downloads, or with <i>Hide Creator's Style</i> on.</p>
+      </section>
+      <section class="panel">
+        <h2><span class="step-no">3</span> Copy into your chapter</h2>
+        <ol><li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li><li>Paste the code where the box goes, then preview or post.</li></ol>
+        <div class="bar"><button type="button" class="btn" id="copy-code">Copy the box</button><span class="status" id="code-status" aria-live="polite"></span></div>
+        <textarea class="code" id="code-out" readonly spellcheck="false" aria-label="Code for AO3"></textarea>
+        <p class="hint" style="margin-top:10px">What you make, the balance and everything bought are saved in this browser as you work.</p>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  /* *italics* and **bold** */
+  function fmt(s) {
+    return esc(String(s == null ? "" : s).trim())
+      .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+      .replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?![*\w])/g, "$1<em>$2</em>")
+      .replace(/[ \t]*\n[ \t]*/g, "<br />");
+  }
+  function unfmt(node) {
+    if (!node) return "";
+    var c = node.cloneNode(true);
+    c.querySelectorAll(".tof-sep").forEach(function (n) { n.remove(); });
+    c.querySelectorAll("br").forEach(function (n) { n.replaceWith("\u0001"); });
+    c.querySelectorAll("em, i").forEach(function (n) { n.replaceWith("*" + n.textContent + "*"); });
+    c.querySelectorAll("strong, b").forEach(function (n) { n.replaceWith("**" + n.textContent + "**"); });
+    return c.textContent.replace(/\s+/g, " ").replace(/\s*\u0001\s*/g, "\n").trim();
+  }
+  function plain(node) { return node ? node.textContent.replace(/\s+/g, " ").trim() : ""; }
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  function opt(v, label, cur) { return '<option value="' + esc(v) + '"' + (String(v) === String(cur) ? " selected" : "") + ">" + esc(label) + "</option>"; }
+  function flash(el, msg) { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(function () { el.textContent = ""; }, 2600); }
+  function copy(text, status) {
+    var fallback = function () {
+      var t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      t.remove(); flash(status, ok ? "Copied." : "Couldn't copy. Select the code and copy it by hand.");
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { flash(status, "Copied."); }, fallback);
+    else fallback();
+  }
+  /* The preview uses the real Work Skin, with "#workskin" put in front of every rule the way AO3 does it */
+  function scope(css) {
+    return css.replace(/\/\*[\s\S]*?\*\//g, "").replace(/([^{}]+)\{/g, function (m, sels) {
+      return sels.split(",").map(function (x) { return "#workskin " + x.trim(); }).join(", ") + " {";
+    });
+  }
+  var RAW_SKIN = $("#skin-css").textContent.trim() + "\n";
+  var skinStyle = document.createElement("style");
+  skinStyle.textContent = scope(RAW_SKIN);
+  document.head.appendChild(skinStyle);
+  $("#skin-out").value = RAW_SKIN;
+  $("#copy-skin").addEventListener("click", function () { copy(RAW_SKIN, $("#skin-status")); });
+  document.querySelectorAll("[data-pv]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var kv = b.dataset.pv.split(":"), page = $("#pv-page");
+      b.parentNode.querySelectorAll("button").forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      if (kv[0] === "skin") skinStyle.disabled = kv[1] === "off"; else page.classList.toggle(kv[0], kv[1] === "on");
+    });
+  });
+
+  /* ---------- Choices ---------- */
+  var SETTINGS = JSON.parse($("#settings").textContent || "[]");
+  var KINDS = [["shelf", "Shelf"], ["one", "One entry"], ["balance", "Balance"], ["file", "File"]];
+  var LOOKS = [["", "Rental shelf"], ["glass", "Glass panel"], ["term", "Terminal"], ["mail", "Mail order"], ["pixel", "Pixel shop"]];
+  var COLOURS = [["game", "Red"], ["comic", "Orange"], ["tv", "Green"], ["film", "Blue"], ["tabletop", "Purple"], ["anime", "Pink"], ["book", "Brown"], ["none", "Grey"]];
+  var COLOUR_OF = { Game: "game", Anime: "anime", Film: "film", TV: "tv", Book: "book", Comic: "comic", TTRPG: "tabletop", Tabletop: "tabletop" };
+
+  function line(o) { return Object.assign({ n: "", p: "", c: "cp", own: false, on: true }, o || {}); }
+  function entry(o) { o = Object.assign({ name: "", kind: "", colour: "none", blurb: "", lines: [line()] }, o || {}); o.lines = (o.lines || []).map(line); return o; }
+  function emptyState() {
+    return { kind: "shelf", look: "", title: "The Catalog", cur1: "Catalog Points", cur2: "Tech Tree Points", cp: "0", tt: "0", showBal: true, items: [], one: entry(), bought: {},
+      file: { head: "", rows: [{ k: "", v: "" }], notes: "" } };
+  }
+  /* what's been bought is remembered, so an entry comes back stamped the next time it's added */
+  function key(e, l) { return e.name.trim().toLowerCase() + "|" + l.n.trim().toLowerCase(); }
+  function fromList(s, st) {
+    return entry({ name: s.name, kind: s.medium, colour: COLOUR_OF[s.medium] || "none", blurb: s.blurb,
+      lines: s.lines.map(function (l) { var x = line({ n: l.n, p: String(l.p), c: l.c }); x.own = !!st.bought[key(s, x)]; return x; }) });
+  }
+  function byName(n) { return SETTINGS.filter(function (s) { return s.name === n; })[0]; }
+  function exampleState() {
+    var st = emptyState();
+    st.cp = "14"; st.tt = "3"; st.bought = { "team fortress 2|tech tree": 1, "cyberpunk 2077|tech tree": 1 };
+    st.items = ["Team Fortress 2", "Mass Effect", "Pacific Rim", "Ghost in the Shell"].map(byName).filter(Boolean).map(function (s) { return fromList(s, st); });
+    if (byName("Borderlands")) { st.one = fromList(byName("Borderlands"), st); st.one.lines.forEach(function (l) { l.on = /Hyperion|Maliwan|Tech Tree/.test(l.n); }); }
+    st.file = { head: "PRT East North East: Parahuman File", rows: [{ k: "Alias", v: "Leet" }, { k: "Classification", v: "Tinker" }, { k: "Disposition", v: "Villain" }, { k: "Associates", v: "Uber" }], notes: "" };
+    return st;
+  }
+
+  /* ---------- The box's HTML. Every bit of text sits in a <p>, so AO3 has nothing to rearrange ---------- */
+  function P(c, h) { return '<p class="' + c + '">' + h + "</p>"; }
+  var DOT = '<span class="tof-sep"> · </span>', COLON = '<span class="tof-sep">: </span>';
+  function pointsHTML(st) {
+    var out = [[st.cur1, st.cp], [st.cur2, st.tt]].filter(function (x) { return x[0].trim(); }).map(function (x) { return "<span>" + esc(x[0].trim()) + ": <strong>" + esc(String(x[1]).trim() || "0") + "</strong></span>"; });
+    return out.length ? P("tof-points", out.join(DOT)) : "";
+  }
+  function priceText(st, l) {
+    var cur = (l.c === "tt" && st.cur2.trim() ? st.cur2 : st.cur1).trim(), p = String(l.p).trim();
+    if (!/\d/.test(p)) return p;                                   /* "Not for sale" */
+    return (p + " " + (p === "1" ? cur.replace(/([^s])s$/, "$1") : cur)).trim();
+  }
+  function entryHTML(st, e, blurb) {
+    var out = [P("tof-name", "<strong>" + (esc(e.name.trim()) || "…") + "</strong>")];
+    if (e.kind.trim()) out.push(P("tof-kind", fmt(e.kind)));
+    if (blurb && e.blurb.trim()) out.push(P("tof-blurb", fmt(e.blurb)));
+    e.lines.forEach(function (l) {
+      var right = l.own ? '<span class="tof-owned">Owned</span>' : priceText(st, l) ? '<span class="tof-price">' + esc(priceText(st, l)) + "</span>" : "";
+      if (!l.on || !(l.n.trim() || right)) return;
+      out.push(P("tof-line", l.n.trim() ? "<span>" + fmt(l.n) + "</span>" + (right ? COLON + right : "") : right));
+    });
+    return out.join("\n");
+  }
+  function fileHTML(f) {
+    var out = [];
+    if (f.head.trim()) out.push(P("tof-filehead", "<strong>" + esc(f.head.trim()) + "</strong>"));
+    f.rows.forEach(function (r) { if (r.k.trim() || r.v.trim()) out.push(P("tof-field", '<span class="tof-key">' + fmt(r.k) + "</span>" + COLON + '<span class="tof-val">' + fmt(r.v) + "</span>")); });
+    f.notes.split(/\n\s*\n/).forEach(function (x) { if (x.trim()) out.push(P("tof-note", fmt(x))); });
+    return '<div class="tof-file">\n' + out.join("\n") + "\n</div>";
+  }
+  function buildHTML(st) {
+    var look = st.look ? " tof-l-" + st.look : "";
+    if (st.kind === "file") return fileHTML(st.file);
+    if (st.kind === "balance") return '<div class="tof-balance' + look + '">\n' + pointsHTML(st) + "\n</div>";
+    if (st.kind === "one") return '<div class="tof-case tof-' + st.one.colour + look + '">\n' + entryHTML(st, st.one, true) + "\n</div>";
+    var sign = [st.title.trim() && P("tof-title", "<strong>" + esc(st.title.trim()) + "</strong>"), st.showBal && pointsHTML(st)].filter(Boolean);
+    return '<div class="tof-shelf' + look + '">\n' + (sign.length ? '<div class="tof-sign">\n' + sign.join("\n") + "\n</div>\n" : "") +
+      st.items.map(function (e) { return '<div class="tof-tape tof-' + e.colour + '">\n' + entryHTML(st, e) + "\n</div>\n"; }).join("") + "</div>";
+  }
+
+  /* ---------- Reading a box back in ---------- */
+  function readPoints(el, st) {
+    var s = el.querySelectorAll(".tof-points > span:not(.tof-sep)"); if (!s.length) return false;
+    st.cur1 = st.cur2 = "";
+    [].forEach.call(s, function (x, i) {
+      var n = plain(x.querySelector("strong")), t = plain(x), name = t.slice(0, t.length - n.length).replace(/:\s*$/, "").trim();
+      if (i === 0) { st.cur1 = name; st.cp = n; } else { st.cur2 = name; st.tt = n; }
+    });
+    return true;
+  }
+  function readEntry(el, st) {
+    var c = COLOURS.filter(function (x) { return el.classList.contains("tof-" + x[0]); })[0];
+    var name = plain(el.querySelector(".tof-name")), known = byName(name);
+    return entry({ name: name === "…" ? "" : name, kind: unfmt(el.querySelector(".tof-kind")), colour: c ? c[0] : "none",
+      blurb: unfmt(el.querySelector(".tof-blurb")),
+      lines: [].map.call(el.querySelectorAll(".tof-line"), function (p) {
+        var own = p.querySelector(".tof-owned"), pr = plain(p.querySelector(".tof-price")), first = p.querySelector("span:not(.tof-sep):not(.tof-price):not(.tof-owned)");
+        var l = line({ n: unfmt(first), own: !!own, p: pr }), m = pr.match(/^([\d.,]+) (.+)$/);
+        if (m) { var two = st.cur2.trim().replace(/s$/, ""); l.p = m[1]; l.c = two && m[2].replace(/s$/, "") === two ? "tt" : "cp"; }
+        if (own && known) known.lines.forEach(function (k) { if (k.n === l.n) { l.p = String(k.p); l.c = k.c; } });
+        return l;
+      }) });
+  }
+  function readHTML(code) {
+    var doc = new DOMParser().parseFromString(code, "text/html");
+    return [].map.call(doc.querySelectorAll(".tof-shelf, .tof-case, .tof-balance, .tof-file"), function (el) {
+      var st = clone(state), has = function (c) { return el.classList.contains(c); };
+      if (!has("tof-file")) st.look = (LOOKS.filter(function (l) { return l[0] && has("tof-l-" + l[0]); })[0] || [""])[0];
+      if (has("tof-file")) {
+        st.kind = "file";
+        st.file = { head: plain(el.querySelector(".tof-filehead")),
+          rows: [].map.call(el.querySelectorAll(".tof-field"), function (r) { return { k: unfmt(r.querySelector(".tof-key")), v: unfmt(r.querySelector(".tof-val")) }; }),
+          notes: [].map.call(el.querySelectorAll(".tof-note"), unfmt).join("\n\n") };
+      } else if (has("tof-balance")) { st.kind = "balance"; readPoints(el, st); }
+      else if (has("tof-case")) { st.kind = "one"; st.one = readEntry(el, st); }
+      else {
+        st.kind = "shelf"; st.title = plain(el.querySelector(".tof-title")); st.showBal = readPoints(el, st);
+        st.items = [].map.call(el.querySelectorAll(".tof-tape"), function (t) { return readEntry(t, st); });
+      }
+      return st;
+    });
+  }
+
+  /* ---------- State ---------- */
+  var KEY = "catalog-ao3:v1", state = null;
+  function tidy(st) {
+    if (!st || !Array.isArray(st.items)) return null;
+    st = Object.assign(emptyState(), st);
+    st.items = st.items.map(entry); st.one = entry(st.one);
+    return st;
+  }
+  try { state = tidy(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { state = null; }
+  if (!state) state = exampleState();
+
+  /* ---------- Editor ---------- */
+  function inp(f, label, v, ph, wide) { return '<div class="field' + (wide ? " wide" : "") + '"><label>' + label + '<input type="text" data-f="' + f + '" value="' + esc(v) + '" placeholder="' + esc(ph || "") + '"></label></div>'; }
+  function area(f, label, v, ph, rows) { return '<div class="field wide"><label>' + label + '<textarea data-f="' + f + '" rows="' + (rows || 2) + '" placeholder="' + esc(ph || "") + '">' + esc(v) + "</textarea></label></div>"; }
+  function segHTML(list, cur, k) { return list.map(function (o) { return '<button type="button" data-' + k + '="' + o[0] + '" aria-pressed="' + (o[0] === cur) + '">' + o[1] + "</button>"; }).join(""); }
+  function icon(act, label, ch, off) { return '<button type="button" class="icon-btn" data-act="' + act + '" title="' + label + '" aria-label="' + label + '"' + (off ? " disabled" : "") + ">" + ch + "</button>"; }
+  var topEl = $("#top"), items = $("#items"), ws = $("#workskin"), note = $("#buy-note");
+  function list() { return state.kind === "one" ? [state.one] : state.items; }
+  function num(v) { var s = String(v).replace(/,/g, "").trim(), n = Number(s); return s === "" || isNaN(n) ? null : n; }
+  function purse(l) { return l.c === "tt" && state.cur2.trim() ? "tt" : "cp"; }
+
+  function entryEditor(e, i, n) {
+    return '<div class="it" data-i="' + i + '"><div class="it-top"><span>' + (esc(e.name) || "New entry") + '</span><span class="it-tools">' +
+      (state.kind === "one" ? "" : icon("up", "Move up", "↑", !i) + icon("down", "Move down", "↓", i === n - 1) + icon("del", "Delete", "×")) + '</span></div><div class="grid">' +
+      inp("name", "Name", e.name, "Mass Effect", true) + inp("kind", "Kind (optional)", e.kind, "Game") +
+      '<div class="field"><label>Colour<select data-f="colour">' + COLOURS.map(function (o) { return opt(o[0], o[1], e.colour); }).join("") + "</select></label></div>" +
+      (state.kind === "one" ? area("blurb", "Description (optional)", e.blurb, "", 2) : "") + "</div>" +
+      '<div class="lines">' + e.lines.map(function (l, j) {
+        return '<div class="ln" data-j="' + j + '"><input type="checkbox" data-l="on" title="Show this line" aria-label="Show this line"' + (l.on ? " checked" : "") + '>' +
+          '<input type="text" data-l="n" value="' + esc(l.n) + '" placeholder="What it is" aria-label="What it is"><input type="text" data-l="p" value="' + esc(l.p) + '" placeholder="Price" aria-label="Price" class="price">' +
+          (state.cur2.trim() ? '<select data-l="c" aria-label="Currency">' + opt("cp", state.cur1, l.c) + opt("tt", state.cur2, l.c) + "</select>" : "") +
+          '<label class="check"><input type="checkbox" data-l="own"' + (l.own ? " checked" : "") + "> Owned</label>" +
+          '<button type="button" class="btn-small" data-act="buy"' + (l.own || num(l.p) === null ? " disabled" : "") + ">Buy</button>" + icon("delline", "Delete this line", "×") + "</div>";
+      }).join("") + '</div><div class="bar"><button type="button" class="btn-small" data-act="addline">+ Line</button></div></div>';
+  }
+  function renderEditor() {
+    var k = state.kind, f = state.file, boxes = k === "shelf" || k === "one";
+    $("#kinds").innerHTML = segHTML(KINDS, k, "kind");
+    $("#looks").innerHTML = segHTML(LOOKS, state.look, "look");
+    $("#looks-bar").hidden = k === "file";
+    $("#picker").hidden = items.hidden = !boxes;
+    $("#add-own").hidden = k === "one";
+    note.textContent = "";
+    if (k === "file") {
+      topEl.innerHTML = '<div class="grid">' + inp("head", "Heading", f.head, "PRT East North East: Parahuman File", true) + '</div><div class="lines">' + f.rows.map(function (r, j) {
+        return '<div class="ln" data-j="' + j + '"><input type="text" data-r="k" value="' + esc(r.k) + '" placeholder="Alias" aria-label="Label"><input type="text" data-r="v" value="' + esc(r.v) + '" placeholder="Leet" aria-label="What it says">' + icon("delrow", "Delete this row", "×") + "</div>";
+      }).join("") + '</div><div class="bar"><button type="button" class="btn-small" data-act="addrow">+ Row</button></div><div class="grid">' + area("notes", "Notes (optional)", f.notes, "An empty line starts a new paragraph.", 4) + "</div>";
+    } else {
+      topEl.innerHTML = '<div class="grid">' + (k === "shelf" ? inp("title", "Name of the shop", state.title, "The Catalog", true) : "") +
+        inp("cp", esc(state.cur1 || "First currency"), state.cp, "0") + (state.cur2.trim() ? inp("tt", esc(state.cur2), state.tt, "0") : "") + "</div>" +
+        (k === "shelf" ? '<label class="check"><input type="checkbox" data-f="showBal"' + (state.showBal ? " checked" : "") + "> Show the balance on the sign</label>" : "") +
+        '<details id="names"><summary class="hint">Rename the currencies</summary><div class="grid" style="margin-top:8px">' + inp("cur1", "First currency", state.cur1, "Credits") + inp("cur2", "Second (leave empty for one)", state.cur2, "") + "</div></details>";
+    }
+    var L = list();
+    items.innerHTML = !boxes ? "" : L.map(function (e, i) { return entryEditor(e, i, L.length); }).join("") || '<p class="hint">Nothing on the shelf yet. Pick something from the list above.</p>';
+    results();
+  }
+  function render() {
+    var html = buildHTML(state);
+    ws.innerHTML = "<p>The story goes on around the box, in AO3's own type.</p>\n" + html;
+    $("#code-out").value = html;
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* private window: fine */ }
+  }
+  function all() { renderEditor(); render(); }
+
+  /* ---------- Picking from the list ---------- */
+  var find = $("#find"), findKind = $("#find-kind"), afford = $("#find-afford");
+  findKind.innerHTML = opt("", "Every kind", "") + SETTINGS.map(function (s) { return s.medium; }).filter(function (m, i, a) { return a.indexOf(m) === i; }).sort().map(function (m) { return opt(m, m, ""); }).join("");
+  function canPay(s) { return s.lines.some(function (l) { return !state.bought[key(s, l)] && l.p <= (num(state[purse(l)]) || 0); }); }
+  function results() {
+    if ($("#picker").hidden) return;
+    var q = find.value.trim().toLowerCase(), idle = !q && !findKind.value && !afford.checked;
+    function named(s) { return s.name.toLowerCase().indexOf(q) >= 0 ? 1 : 0; }
+    var hits = SETTINGS.filter(function (s) { return (!q || named(s) || s.blurb.toLowerCase().indexOf(q) >= 0) && (!findKind.value || s.medium === findKind.value) && (!afford.checked || canPay(s)); });
+    if (q) hits.sort(function (a, b) { return named(b) - named(a); });
+    $("#find-count").textContent = idle ? SETTINGS.length + " to pick from" : hits.length + " found";
+    var there = state.kind === "shelf" ? state.items.map(function (e) { return e.name; }) : [];
+    $("#results").innerHTML = idle ? "" : hits.map(function (s) {
+      return '<button type="button" class="res" data-add="' + esc(s.name) + '"' + (there.indexOf(s.name) >= 0 ? " disabled" : "") + "><b>" + esc(s.name) + "</b> <span>" +
+        s.lines.map(function (l) { return esc(l.n) + " " + l.p; }).join(", ") + "</span></button>";
+    }).join("");
+  }
+  [find, findKind, afford].forEach(function (el) { el.addEventListener("input", results); });
+  $("#results").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-add]"); if (!b) return;
+    var x = fromList(byName(b.dataset.add), state);
+    if (state.kind === "one") state.one = x; else state.items.push(x);
+    all();
+  });
+  $("#add-own").addEventListener("click", function () { state.items.push(entry()); all(); items.lastElementChild.querySelector('[data-f="name"]').focus(); });
+
+  /* ---------- Typing ---------- */
+  topEl.addEventListener("input", function (e) {
+    var el = e.target, f = el.dataset.f, r = el.dataset.r;
+    if (r) state.file.rows[Number(el.closest(".ln").dataset.j)][r] = el.value;
+    else if (f === "head" || f === "notes") state.file[f] = el.value;
+    else if (f) state[f] = el.type === "checkbox" ? el.checked : el.value;
+    if (f === "cp" || f === "tt") results();
+    render();
+  });
+  /* new currency names show up in the other fields once you leave the box */
+  topEl.addEventListener("change", function (e) {
+    var f = e.target.dataset.f || ""; if (!/^cur/.test(f)) return;
+    setTimeout(function () {
+      var next = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.f : "";
+      renderEditor(); $("#names").open = true;
+      var again = next && topEl.querySelector('[data-f="' + next + '"]'); if (again) again.focus();
+    }, 0);
+  });
+  function remember(x, l) { if (!x.name.trim()) return; if (l.own) state.bought[key(x, l)] = 1; else delete state.bought[key(x, l)]; }
+  items.addEventListener("input", function (e) {
+    var el = e.target, it = el.closest(".it"); if (!it) return;
+    var x = list()[Number(it.dataset.i)];
+    if (el.dataset.f) x[el.dataset.f] = el.value;
+    if (el.dataset.l) {
+      var ln = el.closest(".ln"), l = x.lines[Number(ln.dataset.j)];
+      l[el.dataset.l] = el.type === "checkbox" ? el.checked : el.value;
+      if (el.dataset.l === "own") remember(x, l);
+      ln.querySelector('[data-act="buy"]').disabled = l.own || num(l.p) === null;
+    }
+    render();
+  });
+
+  /* ---------- Buttons ---------- */
+  function buy(x, l) {
+    var w = purse(l), have = num(state[w]), cost = num(l.p), cur = w === "tt" ? state.cur2 : state.cur1;
+    if (have === null) return ["bad", "The " + cur + " balance isn't a number."];
+    if (cost > have) return ["bad", "Not enough " + cur + ": it costs " + cost + " and they have " + have + "."];
+    state[w] = String(Math.round((have - cost) * 100) / 100); l.own = true; l.on = true; remember(x, l);
+    return ["ok", "Bought " + [x.name, l.n].filter(Boolean).join(", ") + ". " + cur + ": " + have + " → " + state[w] + "."];
+  }
+  $(".ed").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-act]"); if (!b) return;
+    var a = b.dataset.act, msg = null, ln = b.closest(".ln"), j = ln ? Number(ln.dataset.j) : 0;
+    if (a === "addrow") state.file.rows.push({ k: "", v: "" });
+    else if (a === "delrow") state.file.rows.splice(j, 1);
+    else {
+      var i = Number(b.closest(".it").dataset.i), L = list(), x = L[i];
+      if (a === "up") L.splice(i - 1, 0, L.splice(i, 1)[0]);
+      if (a === "down") L.splice(i + 1, 0, L.splice(i, 1)[0]);
+      if (a === "del") L.splice(i, 1);
+      if (a === "addline") x.lines.push(line());
+      if (a === "delline") x.lines.splice(j, 1);
+      if (a === "buy") msg = buy(x, x.lines[j]);
+    }
+    all();
+    if (msg) { note.className = "hint " + msg[0]; note.textContent = msg[1]; note.scrollIntoView({ block: "nearest" }); }
+  });
+  $("#kinds").addEventListener("click", function (e) { var b = e.target.closest("[data-kind]"); if (b) { state.kind = b.dataset.kind; all(); } });
+  $("#looks").addEventListener("click", function (e) { var b = e.target.closest("[data-look]"); if (b) { state.look = b.dataset.look; all(); } });
+
+  /* ---------- Paste, copy, clear ---------- */
+  var found = [];
+  function loadOne(i) { state = tidy(clone(found[i])); all(); }
+  $("#paste-btn").addEventListener("click", function () {
+    var st = $("#paste-status"), pick = $("#paste-pick");
+    found = readHTML($("#paste-in").value);
+    pick.innerHTML = "";
+    if (!found.length) { st.className = "hint bad"; st.textContent = "No box found in that."; return; }
+    loadOne(0); st.className = "hint ok"; st.textContent = found.length === 1 ? "Loaded." : "Found " + found.length + ". Pick one:";
+    if (found.length > 1) pick.innerHTML = found.map(function (p, i) {
+      var h = { shelf: p.title || "Shelf", one: p.one.name || "Entry", balance: "Balance", file: p.file.head || "File" }[p.kind];
+      return '<button type="button" class="btn-small" data-pick="' + i + '">' + esc(h.length > 40 ? h.slice(0, 38) + "…" : h) + "</button>";
+    }).join(" ");
+  });
+  $("#paste-pick").addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) loadOne(Number(b.dataset.pick)); });
+  $("#copy-code").addEventListener("click", function () { copy($("#code-out").value, $("#code-status")); });
+  function armed(btn, label, go) {
+    btn.addEventListener("click", function () {
+      if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = label; go(); all(); return; }
+      btn.dataset.armed = "1"; btn.textContent = "Click again: this replaces everything";
+      setTimeout(function () { if (btn.dataset.armed) { delete btn.dataset.armed; btn.textContent = label; } }, 3500);
+    });
+  }
+  armed($("#example-btn"), "Load the example", function () { state = Object.assign(exampleState(), { kind: state.kind, look: state.look }); });
+  armed($("#clear-btn"), "Clear", function () { state = Object.assign(emptyState(), { kind: state.kind, look: state.look }); });
+  all();
+})();
+</script>
+</body>
+</html>
