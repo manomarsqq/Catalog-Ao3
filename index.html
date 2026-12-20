@@ -73,7 +73,11 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 .seg button { font: 600 13px/1 var(--f-body); border: 0; border-radius: 6px; padding: 7px 10px; cursor: pointer; background: transparent; color: var(--muted); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 [hidden] { display: none !important; }
-.results { display: grid; gap: 4px; max-height: 260px; overflow: auto; }
+.results { display: grid; gap: 4px; max-height: 420px; overflow: auto; }
+.res-row { display: flex; gap: 4px; align-items: stretch; min-width: 0; }
+.res-row .res { flex: 1 1 auto; min-width: 0; }
+.res-row .btn-small { flex: none; }
+.res[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 3px 0 0 var(--accent); }
 .results:empty { display: none; }
 .res { text-align: left; font: 13.5px/1.35 var(--f-body); color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; cursor: pointer; }
 .res span { color: var(--muted); }
@@ -120,7 +124,11 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 
    WHAT'S IN HERE
    1. The boxes, in the first look: Rental shelf
-   2. The other looks: Glass panel, Terminal, Mail order, Pixel shop
+   2. The other looks: Glass panel, Terminal, Mail order, Pixel shop,
+      Receipt, Game cartridge, Arcade cabinet, Blueprint, Trading card,
+      Grimoire, Notice board, Black market, Vending machine, Museum
+      label, Phone app. Each starts at its own heading, so you can cut
+      the ones you don't use.
    3. The file
    ===================================================================== */
 
@@ -175,7 +183,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 /* =====================================================================
    2. THE OTHER LOOKS
    ===================================================================== */
-.tof-l-glass.tof-case::after, .tof-l-term.tof-case::after, .tof-l-mail.tof-case::after, .tof-l-pixel.tof-case::after { display: none; }
+.tof-l-glass.tof-case::after, .tof-l-term.tof-case::after, .tof-l-mail.tof-case::after, .tof-l-pixel.tof-case::after, .tof-l-cart.tof-case::after, .tof-l-blue.tof-case::after, .tof-l-card.tof-case::after, .tof-l-grim.tof-case::after, .tof-l-board.tof-case::after, .tof-l-black.tof-case::after, .tof-l-vend.tof-case::after, .tof-l-museum.tof-case::after, .tof-l-app.tof-case::after { display: none; }
 
 /* ---------- Glass panel: a window only they can see ---------- */
 .tof-l-glass { background-color: #0c1a2c; background-image: linear-gradient(180deg, #14304c 0%, #0c1a2c 45%, #091320 100%); color: #dceefa; border: 1px solid #3f7fa8; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.35); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
@@ -242,6 +250,187 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 .tof-l-pixel.tof-balance { border: 4px solid #f4f4f4; }
 
 
+/* ---------- Receipt: till paper with a torn edge and a barcode ---------- */
+.tof-l-receipt { position: relative; max-width: 24em; margin-bottom: 2.6em; overflow: visible; background-color: #f4f3ec; color: #26241f; border: 0; border-radius: 0; box-shadow: none; font-family: "Courier New", Courier, monospace; }
+.tof-l-receipt::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: 9px; margin: 0; background-image: linear-gradient(135deg, #f4f3ec 50%, transparent 50%), linear-gradient(225deg, #f4f3ec 50%, transparent 50%); background-size: 12px 9px; }
+.tof-l-receipt .tof-sign { padding: 1.1em 1.1em 0.7em; background-color: transparent; color: #26241f; border-bottom: 2px dashed #26241f; font-family: "Courier New", Courier, monospace; }
+.tof-l-receipt .tof-sign .tof-title { color: #26241f; text-align: center; font-size: 1.3em; font-style: normal; letter-spacing: 0.12em; }
+.tof-l-receipt .tof-points { justify-content: center; }
+.tof-l-receipt .tof-points strong { color: #26241f; font-size: 1em; }
+.tof-l-receipt .tof-tape { padding: 0.7em 1.1em 0.2em; border-top: 0; }
+.tof-l-receipt .tof-tape::before, .tof-l-receipt.tof-case::before { display: none; }
+.tof-l-receipt .tof-name { font-family: "Courier New", Courier, monospace; font-size: 1em; text-transform: uppercase; }
+.tof-l-receipt .tof-kind { color: #5f5b50; }
+.tof-l-receipt .tof-line { margin-top: 0; padding-top: 0; border-top: 0; }
+.tof-l-receipt .tof-price { font-weight: normal; }
+.tof-l-receipt .tof-owned { padding: 0; border: 0; color: #26241f; font-family: "Courier New", Courier, monospace; letter-spacing: 0; transform: none; }
+.tof-l-receipt .tof-tape:last-child::after, .tof-l-receipt.tof-case .tof-line:last-child::after { content: ""; display: block; flex: 0 0 100%; width: 100%; height: 2.6em; margin: 1.2em 0 0.6em; background-image: repeating-linear-gradient(90deg, #26241f 0, #26241f 2px, transparent 2px, transparent 5px, #26241f 5px, #26241f 6px, transparent 6px, transparent 8px, #26241f 8px, #26241f 11px, transparent 11px, transparent 13px); }
+
+/* ---------- Game cartridge: grey plastic, coloured labels ---------- */
+.tof-l-cart { background-color: #a3a3a9; background-image: linear-gradient(180deg, #b9b9bf 0%, #a3a3a9 30%, #8c8c93 100%); color: #222226; border: 1px solid #65656c; border-radius: 10px 10px 4px 4px; font-family: Arial, Helvetica, sans-serif; }
+.tof-l-cart.tof-shelf { padding: 0 1em 1em; }
+.tof-l-cart .tof-sign { margin: 0 -1em; padding: 0.8em 1.2em 0.8em; background-color: transparent; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0, rgba(0, 0, 0, 0.13) 3px, transparent 3px, transparent 9px); color: #222226; border-bottom: 0; }
+.tof-l-cart .tof-sign .tof-title { color: #222226; text-shadow: 0 1px 0 #d8d8dd; }
+.tof-l-cart .tof-points strong { color: #7a120c; }
+.tof-l-cart .tof-tape { margin-top: 0.7em; padding: 1.25em 1em 0.8em; background-color: #f6f4ec; border: 1px solid #65656c; border-radius: 5px; overflow: hidden; }
+.tof-l-cart .tof-tape::before { right: 0; bottom: auto; width: auto; height: 0.75em; background-image: none; border-right: 0; }
+.tof-l-cart .tof-name { font-family: Arial, Helvetica, sans-serif; }
+.tof-l-cart .tof-kind { color: #5c5c63; }
+.tof-l-cart .tof-line { border-top: 1px solid #cfcdc4; }
+.tof-l-cart.tof-case { background-color: #f6f4ec; background-image: none; border: 1.2em solid #a3a3a9; border-top-width: 2.2em; border-radius: 14px 14px 4px 4px; box-shadow: 0 0 0 1px #65656c, 0 3px 8px rgba(0, 0, 0, 0.4); }
+
+/* ---------- Arcade cabinet: black screen, neon edge ---------- */
+.tof-l-arcade { background-color: #07060f; background-image: linear-gradient(180deg, #1a0b33 0%, #07060f 40%); color: #f2ecff; border: 3px solid #ff3fb4; border-radius: 12px; box-shadow: 0 0 16px rgba(255, 63, 180, 0.6), inset 0 0 18px rgba(64, 224, 255, 0.25); font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-arcade .tof-sign { background-color: transparent; border-bottom: 2px solid #40e0ff; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-arcade .tof-sign .tof-title { color: #40e0ff; text-align: center; font-style: normal; letter-spacing: 0.12em; text-shadow: 0 0 10px #40e0ff; }
+.tof-l-arcade .tof-points { justify-content: center; }
+.tof-l-arcade .tof-points strong { color: #ffe84a; }
+.tof-l-arcade .tof-tape { padding-left: 1.5em; border-top: 1px solid #3a2560; }
+.tof-l-arcade .tof-tape::before { width: 5px; background-image: none; border-right: 0; filter: brightness(170%); }
+.tof-l-arcade .tof-name { color: #ff7fd0; font-family: "Lucida Console", Monaco, "Courier New", monospace; text-transform: uppercase; }
+.tof-l-arcade .tof-kind { color: #a796d6; }
+.tof-l-arcade .tof-line { border-top: 0; padding-top: 0; }
+.tof-l-arcade .tof-price { color: #ffe84a; font-weight: normal; }
+.tof-l-arcade .tof-owned { border: 1px solid #5dff8f; color: #5dff8f; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 0.85em; transform: none; }
+.tof-l-arcade.tof-case::before { height: 5px; filter: brightness(170%); }
+.tof-l-arcade.tof-shelf::after, .tof-l-arcade.tof-case::after { content: "INSERT COIN"; display: block; width: auto; height: auto; margin: 0.9em 0 0; padding: 0 0 0.8em; background-image: none; color: #ffe84a; font-size: 0.85em; letter-spacing: 0.25em; text-align: center; text-shadow: 0 0 8px #ffe84a; }
+.tof-l-arcade.tof-case::after { padding: 0; }
+
+/* ---------- Blueprint: white lines on blue grid paper ---------- */
+.tof-l-blue { background-color: #1c4c86; background-image: linear-gradient(0deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px); background-size: 18px 18px; color: #eaf3ff; border: 5px solid #1c4c86; border-radius: 0; box-shadow: inset 0 0 0 2px #eaf3ff, 0 3px 10px rgba(0, 0, 0, 0.35); font-family: "Courier New", Courier, monospace; }
+.tof-l-blue .tof-sign { background-color: transparent; border-bottom: 2px solid #eaf3ff; font-family: "Courier New", Courier, monospace; }
+.tof-l-blue .tof-sign .tof-title { color: #ffffff; font-size: 1.25em; font-style: normal; letter-spacing: 0.2em; }
+.tof-l-blue .tof-points strong { color: #ffffff; }
+.tof-l-blue .tof-tape { padding-left: 1em; border-top: 1px solid rgba(234, 243, 255, 0.7); }
+.tof-l-blue .tof-tape::before, .tof-l-blue.tof-case::before { display: none; }
+.tof-l-blue .tof-name { font-family: "Courier New", Courier, monospace; font-size: 1.15em; letter-spacing: 0.08em; text-transform: uppercase; }
+.tof-l-blue .tof-kind { color: #b9d4f5; }
+.tof-l-blue .tof-line { border-top: 1px dashed rgba(234, 243, 255, 0.5); }
+.tof-l-blue .tof-owned { border: 1px solid #ffffff; border-radius: 0; color: #ffffff; font-family: "Courier New", Courier, monospace; font-size: 0.9em; transform: none; }
+
+/* ---------- Trading card: a coloured frame with a name bar and text box ---------- */
+.tof-l-card { background-color: #26262e; color: #221d18; border: 1px solid #0f0f13; border-radius: 12px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-card.tof-shelf { display: flex; flex-wrap: wrap; max-width: 46em; padding: 0 0.6em 1em; }
+.tof-l-card .tof-sign { flex: 1 1 100%; box-sizing: border-box; background-color: transparent; border-bottom: 0; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-card .tof-sign .tof-title { color: #f0dfae; font-style: normal; text-transform: none; }
+.tof-l-card .tof-points { color: #e9e6de; }
+.tof-l-card .tof-points strong { color: #f0cf6a; }
+.tof-l-card .tof-tape { z-index: 0; flex: 1 1 15em; box-sizing: border-box; min-width: 0; margin: 0.5em 0.4em 0; padding: 0.6em; border: 3px solid #0f0f13; border-radius: 11px; overflow: hidden; }
+.tof-l-card .tof-tape::before, .tof-l-card.tof-case::before { z-index: -1; top: 0; right: 0; bottom: 0; left: 0; width: auto; height: auto; border-right: 0; background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.45) 0%, transparent 35%, rgba(0, 0, 0, 0.25) 60%, rgba(255, 255, 255, 0.2) 100%); }
+.tof-l-card .tof-name { padding: 0.2em 0.6em; background-color: #f5eedb; border: 1px solid #3b3225; border-radius: 8px; font-family: Georgia, "Times New Roman", Times, serif; font-size: 1.1em; }
+.tof-l-card .tof-kind { margin: 0.4em 0 0.5em; padding: 0.15em 0.75em; background-color: #e5dabd; border: 1px solid #3b3225; border-radius: 8px; color: #3b3225; font-style: italic; }
+.tof-l-card .tof-line { margin-top: 0; padding: 0.35em 0.7em; background-color: #f5eedb; border-top: 1px solid #cdbf9b; }
+.tof-l-card.tof-case { z-index: 0; max-width: 24em; padding: 0.8em; border: 8px solid #0f0f13; border-radius: 16px; background-color: #26262e; }
+.tof-l-card.tof-case .tof-blurb { margin: 0; padding: 0.8em 0.8em 1em; background-color: #f5eedb; }
+
+/* ---------- Grimoire: old parchment and dark red ink ---------- */
+.tof-l-grim { background-color: #e3cf9f; background-image: radial-gradient(ellipse at 50% 45%, #f0e0b6 0%, #e3cf9f 55%, #b8955a 100%); color: #33200f; border: 5px double #6d1a12; border-radius: 3px; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.tof-l-grim .tof-sign { margin: 0 1em; padding: 1em 0 0.6em; background-color: transparent; color: #33200f; border-bottom: 1px solid #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.tof-l-grim .tof-sign .tof-title { color: #6d1a12; text-align: center; font-size: 1.8em; font-style: normal; font-weight: normal; letter-spacing: 0.08em; text-transform: none; }
+.tof-l-grim .tof-sign .tof-title strong { font-weight: normal; }
+.tof-l-grim .tof-points { justify-content: center; font-style: italic; }
+.tof-l-grim .tof-points strong { color: #6d1a12; font-style: normal; }
+.tof-l-grim .tof-tape { margin: 0 1em; padding: 0.8em 0 0.9em; border-top: 1px solid rgba(109, 26, 18, 0.45); }
+.tof-l-grim .tof-sign + .tof-tape { border-top: 0; }
+.tof-l-grim .tof-tape::before, .tof-l-grim.tof-case::before { display: none; }
+.tof-l-grim .tof-name { color: #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 1.3em; }
+.tof-l-grim .tof-kind { color: #5d4324; font-style: italic; }
+.tof-l-grim .tof-line { border-top: 1px dotted #8a6a3a; }
+.tof-l-grim .tof-owned { border: 1px solid #6d1a12; border-radius: 50%; padding: 0 0.9em; color: #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 0.9em; }
+.tof-l-grim .tof-blurb::first-letter { float: left; padding: 0.05em 0.1em 0 0; color: #6d1a12; font-size: 2.9em; line-height: 0.85; }
+
+/* ---------- Notice board: paper pinned to wood ---------- */
+.tof-l-board { background-color: #7b5230; background-image: repeating-linear-gradient(180deg, rgba(40, 22, 8, 0.5) 0, rgba(40, 22, 8, 0.5) 2px, transparent 2px, transparent 52px), linear-gradient(90deg, rgba(40, 22, 8, 0.25) 0%, transparent 30%, rgba(40, 22, 8, 0.2) 70%, transparent 100%); color: #2c2013; border: 6px solid #4a2e17; border-radius: 4px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board.tof-shelf { display: flex; flex-wrap: wrap; align-items: flex-start; max-width: 46em; padding: 0 0.7em 1.2em; }
+.tof-l-board .tof-sign { flex: 1 1 100%; box-sizing: border-box; margin: 0.8em 0.4em 0.2em; background-color: #3b2412; border: 2px solid #26160a; border-radius: 4px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board .tof-sign .tof-title { color: #f0d9a8; text-align: center; font-style: normal; text-transform: none; }
+.tof-l-board .tof-points { justify-content: center; color: #f3e6cb; }
+.tof-l-board .tof-points strong { color: #ffcf70; }
+.tof-l-board .tof-tape { flex: 1 1 14.5em; box-sizing: border-box; min-width: 0; margin: 1em 0.5em 0; padding: 1.5em 1em 0.9em; background-color: #f1e4c3; border-top: 0; box-shadow: 1px 3px 6px rgba(20, 10, 2, 0.6); transform: rotate(-0.8deg); }
+.tof-l-board .tof-tape:nth-child(odd) { background-color: #f7efda; transform: rotate(0.9deg); }
+.tof-l-board .tof-tape::before, .tof-l-board.tof-case::before { top: 0.4em; right: auto; bottom: auto; left: 50%; width: 0.85em; height: 0.85em; margin-left: -0.4em; background-image: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8) 0%, transparent 40%); border: 0; border-radius: 50%; box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.5); }
+.tof-l-board .tof-name { font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board .tof-kind { font-style: italic; }
+.tof-l-board.tof-case { padding-top: 1.9em; background-color: #f1e4c3; background-image: none; border: 12px solid #7b5230; box-shadow: 0 0 0 2px #4a2e17, 0 3px 8px rgba(0, 0, 0, 0.4); }
+
+/* ---------- Black market: a bare dark page, red text ---------- */
+.tof-l-black { background-color: #0b0b0c; color: #b9b9b9; border: 1px solid #3d1512; border-radius: 0; box-shadow: none; font-family: Consolas, "Courier New", Courier, monospace; }
+.tof-l-black .tof-sign { background-color: #150808; border-bottom: 1px solid #ff3b30; font-family: Consolas, "Courier New", Courier, monospace; }
+.tof-l-black .tof-sign .tof-title { color: #ff3b30; font-size: 1.25em; font-style: normal; text-transform: lowercase; }
+.tof-l-black .tof-sign .tof-title::before { content: "// "; }
+.tof-l-black .tof-points strong { color: #ffffff; font-size: 1em; }
+.tof-l-black .tof-tape { padding-left: 1em; border-top: 1px solid #2a2a2c; }
+.tof-l-black .tof-tape::before, .tof-l-black.tof-case::before { display: none; }
+.tof-l-black .tof-name { color: #ffffff; font-family: Consolas, "Courier New", Courier, monospace; font-size: 1.1em; font-weight: normal; }
+.tof-l-black .tof-name::before { content: "[+] "; color: #ff3b30; }
+.tof-l-black .tof-kind { color: #8a8a8a; }
+.tof-l-black .tof-line { margin-top: 0.1em; padding-top: 0; border-top: 0; }
+.tof-l-black .tof-price { color: #ff5a50; font-weight: normal; }
+.tof-l-black .tof-owned { padding: 0; border: 0; color: #8a8a8a; font-family: Consolas, "Courier New", Courier, monospace; font-weight: normal; letter-spacing: 0; text-decoration: line-through; text-transform: lowercase; transform: none; }
+
+/* ---------- Vending machine: numbered slots behind glass ---------- */
+.tof-l-vend { background-color: #b3232b; background-image: linear-gradient(90deg, #8d161d 0%, #c93640 12%, #b3232b 88%, #7f1218 100%); color: #1d2328; border: 2px solid #5e0c11; border-radius: 10px; font-family: Arial, Helvetica, sans-serif; }
+.tof-l-vend.tof-shelf { display: flex; flex-wrap: wrap; max-width: 46em; padding: 0 0.7em 1em; }
+.tof-l-vend .tof-sign { flex: 1 1 100%; box-sizing: border-box; margin: 0.8em 0.35em 0.2em; background-color: #0a120c; border: 2px solid #5e0c11; border-radius: 4px; color: #a9d8b4; font-family: "Courier New", Courier, monospace; }
+.tof-l-vend .tof-sign .tof-title { color: #6cff8f; font-size: 1.25em; font-style: normal; letter-spacing: 0.1em; }
+.tof-l-vend .tof-points strong { color: #6cff8f; }
+.tof-l-vend .tof-tape { flex: 1 1 11.5em; box-sizing: border-box; min-width: 0; margin: 0.6em 0.35em 0; padding: 0.8em 0.8em 1.3em; background-color: #eef3f6; background-image: linear-gradient(120deg, #ffffff 0%, #e3eaee 45%, #f6f9fb 46%, #dfe7ec 100%); border: 1px solid #5e0c11; border-radius: 4px; overflow: hidden; }
+.tof-l-vend .tof-tape::before { top: auto; right: 0; width: auto; height: 0.55em; background-image: none; border-right: 0; }
+.tof-l-vend .tof-tape::after { content: "A0"; position: absolute; top: 0.6em; right: 0.6em; padding: 0 0.45em; background-color: #14191d; border-radius: 3px; color: #ffd84a; font-family: "Courier New", Courier, monospace; font-weight: bold; }
+.tof-l-vend .tof-tape:nth-child(2)::after { content: "A1"; }
+.tof-l-vend .tof-tape:nth-child(3)::after { content: "A2"; }
+.tof-l-vend .tof-tape:nth-child(4)::after { content: "A3"; }
+.tof-l-vend .tof-tape:nth-child(5)::after { content: "B1"; }
+.tof-l-vend .tof-tape:nth-child(6)::after { content: "B2"; }
+.tof-l-vend .tof-tape:nth-child(7)::after { content: "B3"; }
+.tof-l-vend .tof-tape:nth-child(8)::after { content: "C1"; }
+.tof-l-vend .tof-tape:nth-child(9)::after { content: "C2"; }
+.tof-l-vend .tof-tape:nth-child(10)::after { content: "C3"; }
+.tof-l-vend .tof-tape:nth-child(11)::after { content: "D1"; }
+.tof-l-vend .tof-tape:nth-child(12)::after { content: "D2"; }
+.tof-l-vend .tof-tape:nth-child(13)::after { content: "D3"; }
+.tof-l-vend .tof-tape:nth-child(n+14)::after { display: none; }
+.tof-l-vend .tof-name { padding-right: 2.4em; font-family: Arial, Helvetica, sans-serif; font-size: 1.1em; }
+.tof-l-vend .tof-kind { color: #55616a; }
+.tof-l-vend .tof-line { border-top: 1px solid #c2ccd3; }
+.tof-l-vend .tof-price { color: #9a151d; }
+.tof-l-vend.tof-case { background-color: #eef3f6; background-image: linear-gradient(120deg, #ffffff 0%, #e3eaee 45%, #f6f9fb 46%, #dfe7ec 100%); border: 12px solid #b3232b; border-radius: 10px; box-shadow: 0 0 0 2px #5e0c11, 0 3px 8px rgba(0, 0, 0, 0.4); }
+.tof-l-vend.tof-balance { background-color: #0a120c; background-image: none; border: 4px solid #b3232b; border-radius: 6px; color: #a9d8b4; font-family: "Courier New", Courier, monospace; }
+
+/* ---------- Museum label: a quiet white card ---------- */
+.tof-l-museum { background-color: #fcfcfa; color: #2b2b2b; border: 1px solid #d5d5d0; border-radius: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.tof-l-museum.tof-shelf { padding: 0.6em 1.4em 1em; }
+.tof-l-museum .tof-sign { padding: 1em 0 1.1em; background-color: transparent; color: #666666; border-bottom: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.tof-l-museum .tof-sign .tof-title { color: #2b2b2b; font-size: 1.5em; font-style: normal; font-weight: normal; letter-spacing: 0; text-transform: none; }
+.tof-l-museum .tof-sign .tof-title strong { font-weight: normal; }
+.tof-l-museum .tof-points { color: #666666; font-size: 0.88em; }
+.tof-l-museum .tof-points strong { color: #2b2b2b; font-size: 1em; }
+.tof-l-museum .tof-tape { padding: 1em 0 1.1em; border-top: 1px solid #d5d5d0; }
+.tof-l-museum .tof-tape::before, .tof-l-museum.tof-case::before { display: none; }
+.tof-l-museum .tof-name { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.1em; }
+.tof-l-museum .tof-kind { color: #666666; font-size: 0.92em; font-style: italic; }
+.tof-l-museum .tof-line { border-top: 0; padding-top: 0; font-size: 0.9em; }
+.tof-l-museum .tof-price { font-weight: normal; }
+.tof-l-museum .tof-owned { padding: 0; border: 0; color: #666666; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-style: italic; font-weight: normal; letter-spacing: 0; text-transform: none; transform: none; }
+.tof-l-museum.tof-case { max-width: 26em; padding: 1.8em 1.8em 1.6em; }
+
+/* ---------- Phone app: rounded cards and price buttons ---------- */
+.tof-l-app { background-color: #eeeef3; color: #1b1b1f; border: 1px solid #c9c9d1; border-radius: 24px; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-app.tof-shelf { max-width: 28em; padding: 0 0.8em 1em; }
+.tof-l-app .tof-sign { padding: 1.1em 0.5em 0.3em; background-color: transparent; color: #5b5b64; border-bottom: 0; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-app .tof-sign .tof-title { color: #1b1b1f; font-size: 1.7em; font-style: normal; letter-spacing: 0; text-transform: none; }
+.tof-l-app .tof-points strong { color: #0a5fd6; }
+.tof-l-app .tof-tape { margin-top: 0.7em; padding: 0.9em 1em 1em 4.3em; background-color: #ffffff; border-top: 0; border-radius: 16px; }
+.tof-l-app .tof-tape::before { top: 0.95em; bottom: auto; left: 0.9em; width: 2.6em; height: 2.6em; background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0%, transparent 60%); border-right: 0; border-radius: 11px; }
+.tof-l-app .tof-name { font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-size: 1.1em; font-weight: 600; }
+.tof-l-app .tof-kind { color: #6b6b75; }
+.tof-l-app .tof-line { align-items: center; margin-top: 0.45em; padding-top: 0; border-top: 0; }
+.tof-l-app .tof-price { padding: 0.1em 0.8em; background-color: #e3eeff; border-radius: 99px; color: #0a55c0; font-size: 0.92em; font-weight: 600; }
+.tof-l-app .tof-owned { padding: 0.1em 0.8em; background-color: #e2f5e7; border: 0; border-radius: 99px; color: #14692c; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-size: 0.92em; font-weight: 600; letter-spacing: 0; text-transform: none; transform: none; }
+.tof-l-app.tof-case { max-width: 26em; padding: 1.2em 1.3em 1.3em; background-color: #ffffff; border: 1px solid #c9c9d1; border-radius: 24px; }
+.tof-l-app.tof-balance { border-radius: 99px; }
+
+
 /* =====================================================================
    3. THE FILE
    ===================================================================== */
@@ -258,7 +447,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   <header class="top">
     <div>
       <h1><span>The Catalog</span> for AO3</h1>
-      <p class="top-sub">Make the shop your character buys from: a shelf of things with prices, one thing up close, or just their balance. Five looks, and you can rename everything.</p>
+      <p class="top-sub">Make the shop your character buys from: a shelf of things with prices, one thing up close, or just their balance. Sixteen looks, and you can rename everything.</p>
     </div>
     <div class="top-actions"><button type="button" class="btn-ghost" id="example-btn">Load the example</button><button type="button" class="btn-ghost danger" id="clear-btn">Clear</button></div>
   </header>
@@ -269,7 +458,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
       <li>Give it any title, paste the Work Skin into the <b>CSS</b> box, and submit.</li>
       <li>On your fic's <b>Edit</b> page, pick it under <b>Select Work Skin</b> and post.</li>
     </ol>
-    <p class="hint" style="margin-bottom:10px">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there. All five looks are in it.</p>
+    <p class="hint" style="margin-bottom:10px">A work can only use <b>one</b> skin. If yours already has one, open that skin and paste this under what's there. All sixteen looks are in it.</p>
     <div class="bar"><button type="button" class="btn" id="copy-skin">Copy the Work Skin</button><span class="status" id="skin-status" aria-live="polite"></span></div>
     <details><summary>Show the Work Skin code</summary><textarea class="code" id="skin-out" readonly spellcheck="false" aria-label="Work Skin CSS"></textarea></details>
   </section>
@@ -280,10 +469,18 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
       <div class="bar" id="looks-bar" style="margin-top:8px"><div class="seg" id="looks" role="group" aria-label="Look" style="flex-wrap:wrap"></div></div>
       <div class="sub" id="top" style="margin-top:12px"></div>
       <div id="picker" class="sub" style="margin-top:12px">
-        <div class="field"><label for="find">Add from the list</label><input type="text" id="find" placeholder="Type a name, or a word like mechs or stealth" autocomplete="off"></div>
+        <div class="field"><label for="find">Pick from the Catalog</label><input type="text" id="find" placeholder="Search by name, or a word like mechs or stealth" autocomplete="off"></div>
         <div class="bar"><select id="find-kind" aria-label="Kind" style="width:auto"></select><label class="check"><input type="checkbox" id="find-afford"> Only what they can afford</label><span class="hint" id="find-count" aria-live="polite"></span></div>
+        <p class="hint" id="pick-hint"></p>
         <div class="results" id="results"></div>
-        <div class="bar"><button type="button" class="btn-small" id="add-own">+ Write your own</button></div>
+        <div id="cat-edit" hidden></div>
+        <div class="bar"><button type="button" class="btn-small" id="add-own">+ Write your own</button><span class="hint" id="cat-status" aria-live="polite"></span></div>
+        <details id="cat-manage"><summary class="hint">Use your own Catalog</summary>
+          <p class="hint" style="margin:8px 0">Your changes are saved in this browser. Copy the list to keep a backup, or to move it to another browser.</p>
+          <div class="bar"><button type="button" class="btn-small" id="cat-copy">Copy the list</button><button type="button" class="btn-small" id="cat-empty">Start with an empty list</button><button type="button" class="btn-small" id="cat-reset">Put the original list back</button></div>
+          <textarea class="paste" id="cat-in" spellcheck="false" aria-label="List to load" placeholder="Paste a copied list here" style="margin-top:8px;min-height:70px"></textarea>
+          <div class="bar" style="margin-top:8px"><button type="button" class="btn-small" id="cat-load">Load this list</button></div>
+        </details>
       </div>
       <p class="hint" id="buy-note" aria-live="polite" style="margin-top:10px"></p>
       <div class="items" id="items"></div>
@@ -310,7 +507,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
         <ol><li>In your chapter's editor on AO3, switch to <b>HTML</b> (not Rich Text).</li><li>Paste the code where the box goes, then preview or post.</li></ol>
         <div class="bar"><button type="button" class="btn" id="copy-code">Copy the box</button><span class="status" id="code-status" aria-live="polite"></span></div>
         <textarea class="code" id="code-out" readonly spellcheck="false" aria-label="Code for AO3"></textarea>
-        <p class="hint" style="margin-top:10px">What you make, the balance and everything bought are saved in this browser as you work.</p>
+        <p class="hint" style="margin-top:10px">What you make, your Catalog, the balance and everything bought are saved in this browser as you work.</p>
       </section>
     </div>
   </div>
@@ -371,9 +568,10 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   });
 
   /* ---------- Choices ---------- */
-  var SETTINGS = JSON.parse($("#settings").textContent || "[]");
+  var BUILT_IN = JSON.parse($("#settings").textContent || "[]");
   var KINDS = [["shelf", "Shelf"], ["one", "One entry"], ["balance", "Balance"], ["file", "File"]];
-  var LOOKS = [["", "Rental shelf"], ["glass", "Glass panel"], ["term", "Terminal"], ["mail", "Mail order"], ["pixel", "Pixel shop"]];
+  var LOOKS = [["", "Rental shelf"], ["glass", "Glass panel"], ["term", "Terminal"], ["mail", "Mail order"], ["pixel", "Pixel shop"], ["receipt", "Receipt"], ["cart", "Game cartridge"], ["arcade", "Arcade cabinet"], ["blue", "Blueprint"],
+    ["card", "Trading card"], ["grim", "Grimoire"], ["board", "Notice board"], ["black", "Black market"], ["vend", "Vending machine"], ["museum", "Museum label"], ["app", "Phone app"]];
   var COLOURS = [["game", "Red"], ["comic", "Orange"], ["tv", "Green"], ["film", "Blue"], ["tabletop", "Purple"], ["anime", "Pink"], ["book", "Brown"], ["none", "Grey"]];
   var COLOUR_OF = { Game: "game", Anime: "anime", Film: "film", TV: "tv", Book: "book", Comic: "comic", TTRPG: "tabletop", Tabletop: "tabletop" };
 
@@ -386,15 +584,60 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   /* what's been bought is remembered, so an entry comes back stamped the next time it's added */
   function key(e, l) { return e.name.trim().toLowerCase() + "|" + l.n.trim().toLowerCase(); }
   function fromList(s, st) {
-    return entry({ name: s.name, kind: s.medium, colour: COLOUR_OF[s.medium] || "none", blurb: s.blurb,
+    return entry({ name: s.name, kind: s.medium, colour: s.colour || COLOUR_OF[s.medium] || "none", blurb: s.blurb,
       lines: s.lines.map(function (l) { var x = line({ n: l.n, p: String(l.p), c: l.c }); x.own = !!st.bought[key(s, x)]; return x; }) });
   }
-  function byName(n) { return SETTINGS.filter(function (s) { return s.name === n; })[0]; }
+  function same(a, b) { return a.trim().toLowerCase() === b.trim().toLowerCase(); }
+  function byName(n) { return SETTINGS.filter(function (s) { return same(s.name, n); })[0]; }
+  function builtIn(n) { return BUILT_IN.filter(function (s) { return s.name === n; })[0]; }
+
+  /* ---------- The Catalog: the built-in list, plus whatever has been changed, added or deleted in this browser ---------- */
+  var CAT_KEY = "catalog-ao3:list:v1", SETTINGS = [], changes = null;
+  function noChanges() { return { base: true, edits: {}, own: [] }; }
+  function has(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
+  function cleanSetting(s) {
+    if (!s || typeof s !== "object" || typeof s.name !== "string" || !s.name.trim()) return null;
+    var o = { name: s.name.trim(), medium: String(s.medium || "").trim(), blurb: String(s.blurb || "").trim(),
+      lines: (Array.isArray(s.lines) ? s.lines : []).filter(function (l) { return l && typeof l === "object"; }).map(function (l) {
+        var n = num(l.p == null ? "" : l.p); return { n: String(l.n == null ? "" : l.n).trim(), p: n === null ? String(l.p == null ? "" : l.p).trim() : n, c: l.c === "tt" ? "tt" : "cp" };
+      }).filter(function (l) { return l.n || l.p !== ""; }) };
+    if (COLOURS.some(function (c) { return c[0] === s.colour; }) && s.colour !== (COLOUR_OF[o.medium] || "none")) o.colour = s.colour;
+    return o;
+  }
+  function tidyChanges(c) {
+    if (!c || typeof c !== "object" || !c.edits || !Array.isArray(c.own)) return noChanges();
+    var out = { base: c.base !== false, edits: {}, own: c.own.map(cleanSetting).filter(Boolean) };
+    Object.keys(c.edits).forEach(function (k) { var s = cleanSetting(c.edits[k]); if (s || !c.edits[k]) out.edits[k] = s || 0; });
+    return out;
+  }
+  function buildList() {
+    SETTINGS = [];
+    if (changes.base) BUILT_IN.forEach(function (b) {
+      var s = has(changes.edits, b.name) ? changes.edits[b.name] : b;
+      if (s) SETTINGS.push(Object.assign({}, s, { id: "b:" + b.name, edited: s !== b }));
+    });
+    changes.own.forEach(function (s, i) { SETTINGS.push(Object.assign({}, s, { id: "o:" + i, edited: false })); });
+    SETTINGS.sort(function (a, b) { return a.name.localeCompare(b.name, "en", { sensitivity: "base" }); });
+  }
+  function saveList() {
+    buildList();
+    try { localStorage.setItem(CAT_KEY, JSON.stringify(changes)); } catch (e) { /* private window: fine */ }
+  }
+  /* id: the entry being replaced ("" for a new one). s: what to put there, or null to delete it */
+  function putSetting(id, s) {
+    var i = Number(id.slice(2)), b = id.slice(0, 2) === "b:" && builtIn(id.slice(2));
+    if (b) { if (s && JSON.stringify(s) === JSON.stringify(cleanSetting(b))) delete changes.edits[b.name]; else changes.edits[b.name] = s || 0; }
+    else if (id) { if (s) changes.own[i] = s; else changes.own.splice(i, 1); }
+    else if (s) changes.own.push(s);
+    saveList();
+  }
+  function byId(id) { return SETTINGS.filter(function (s) { return s.id === id; })[0]; }
+  function bare(s) { return cleanSetting(s); }
   function exampleState() {
     var st = emptyState();
     st.cp = "14"; st.tt = "3"; st.bought = { "team fortress 2|tech tree": 1, "cyberpunk 2077|tech tree": 1 };
-    st.items = ["Team Fortress 2", "Mass Effect", "Pacific Rim", "Ghost in the Shell"].map(byName).filter(Boolean).map(function (s) { return fromList(s, st); });
-    if (byName("Borderlands")) { st.one = fromList(byName("Borderlands"), st); st.one.lines.forEach(function (l) { l.on = /Hyperion|Maliwan|Tech Tree/.test(l.n); }); }
+    st.items = ["Team Fortress 2", "Mass Effect", "Pacific Rim", "Ghost in the Shell"].map(builtIn).filter(Boolean).map(function (s) { return fromList(s, st); });
+    if (builtIn("Borderlands")) { st.one = fromList(builtIn("Borderlands"), st); st.one.lines.forEach(function (l) { l.on = /Hyperion|Maliwan|Tech Tree/.test(l.n); }); }
     st.file = { head: "PRT East North East: Parahuman File", rows: [{ k: "Alias", v: "Leet" }, { k: "Classification", v: "Tinker" }, { k: "Disposition", v: "Villain" }, { k: "Associates", v: "Uber" }], notes: "" };
     return st;
   }
@@ -490,6 +733,8 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
     st.items = st.items.map(entry); st.one = entry(st.one);
     return st;
   }
+  try { changes = tidyChanges(JSON.parse(localStorage.getItem(CAT_KEY) || "null")); } catch (e) { changes = noChanges(); }
+  buildList();
   try { state = tidy(JSON.parse(localStorage.getItem(KEY) || "null")); } catch (e) { state = null; }
   if (!state) state = exampleState();
 
@@ -515,7 +760,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
           (state.cur2.trim() ? '<select data-l="c" aria-label="Currency">' + opt("cp", state.cur1, l.c) + opt("tt", state.cur2, l.c) + "</select>" : "") +
           '<label class="check"><input type="checkbox" data-l="own"' + (l.own ? " checked" : "") + "> Owned</label>" +
           '<button type="button" class="btn-small" data-act="buy"' + (l.own || num(l.p) === null ? " disabled" : "") + ">Buy</button>" + icon("delline", "Delete this line", "×") + "</div>";
-      }).join("") + '</div><div class="bar"><button type="button" class="btn-small" data-act="addline">+ Line</button></div></div>';
+      }).join("") + '</div><div class="bar"><button type="button" class="btn-small" data-act="addline">+ Line</button><button type="button" class="btn-small" data-act="keep">Save to the Catalog</button></div></div>';
   }
   function renderEditor() {
     var k = state.kind, f = state.file, boxes = k === "shelf" || k === "one";
@@ -523,8 +768,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
     $("#looks").innerHTML = segHTML(LOOKS, state.look, "look");
     $("#looks-bar").hidden = k === "file";
     $("#picker").hidden = items.hidden = !boxes;
-    $("#add-own").hidden = k === "one";
-    note.textContent = "";
+        note.textContent = "";
     if (k === "file") {
       topEl.innerHTML = '<div class="grid">' + inp("head", "Heading", f.head, "PRT East North East: Parahuman File", true) + '</div><div class="lines">' + f.rows.map(function (r, j) {
         return '<div class="ln" data-j="' + j + '"><input type="text" data-r="k" value="' + esc(r.k) + '" placeholder="Alias" aria-label="Label"><input type="text" data-r="v" value="' + esc(r.v) + '" placeholder="Leet" aria-label="What it says">' + icon("delrow", "Delete this row", "×") + "</div>";
@@ -536,7 +780,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
         '<details id="names"><summary class="hint">Rename the currencies</summary><div class="grid" style="margin-top:8px">' + inp("cur1", "First currency", state.cur1, "Credits") + inp("cur2", "Second (leave empty for one)", state.cur2, "") + "</div></details>";
     }
     var L = list();
-    items.innerHTML = !boxes ? "" : L.map(function (e, i) { return entryEditor(e, i, L.length); }).join("") || '<p class="hint">Nothing on the shelf yet. Pick something from the list above.</p>';
+    items.innerHTML = !boxes ? "" : L.map(function (e, i) { return entryEditor(e, i, L.length); }).join("") || '<p class="hint">Nothing on the shelf yet. Pick something from the Catalog above.</p>';
     results();
   }
   function render() {
@@ -549,29 +793,125 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
 
   /* ---------- Picking from the list ---------- */
   var find = $("#find"), findKind = $("#find-kind"), afford = $("#find-afford");
-  findKind.innerHTML = opt("", "Every kind", "") + SETTINGS.map(function (s) { return s.medium; }).filter(function (m, i, a) { return a.indexOf(m) === i; }).sort().map(function (m) { return opt(m, m, ""); }).join("");
-  function canPay(s) { return s.lines.some(function (l) { return !state.bought[key(s, l)] && l.p <= (num(state[purse(l)]) || 0); }); }
+  var resEl = $("#results"), catEl = $("#cat-edit"), draft = null;
+  function kinds() {
+    var v = findKind.value, L = SETTINGS.map(function (s) { return s.medium; }).filter(function (m, i, a) { return m && a.indexOf(m) === i; }).sort();
+    findKind.innerHTML = opt("", "Every kind", "") + L.map(function (m) { return opt(m, m, v); }).join("");
+  }
+  kinds();
+  function canPay(s) { return s.lines.some(function (l) { return !state.bought[key(s, l)] && num(l.p) !== null && num(l.p) <= (num(state[purse(l)]) || 0); }); }
   function results() {
     if ($("#picker").hidden) return;
-    var q = find.value.trim().toLowerCase(), idle = !q && !findKind.value && !afford.checked;
+    var one = state.kind === "one", q = find.value.trim().toLowerCase(), idle = !q && !findKind.value && !afford.checked;
     function named(s) { return s.name.toLowerCase().indexOf(q) >= 0 ? 1 : 0; }
     var hits = SETTINGS.filter(function (s) { return (!q || named(s) || s.blurb.toLowerCase().indexOf(q) >= 0) && (!findKind.value || s.medium === findKind.value) && (!afford.checked || canPay(s)); });
     if (q) hits.sort(function (a, b) { return named(b) - named(a); });
     $("#find-count").textContent = idle ? SETTINGS.length + " to pick from" : hits.length + " found";
-    var there = state.kind === "shelf" ? state.items.map(function (e) { return e.name; }) : [];
-    $("#results").innerHTML = idle ? "" : hits.map(function (s) {
-      return '<button type="button" class="res" data-add="' + esc(s.name) + '"' + (there.indexOf(s.name) >= 0 ? " disabled" : "") + "><b>" + esc(s.name) + "</b> <span>" +
-        s.lines.map(function (l) { return esc(l.n) + " " + l.p; }).join(", ") + "</span></button>";
-    }).join("");
+    $("#pick-hint").textContent = one ? "Click one to show it. Edit changes it in the Catalog." : "Click to put something on the shelf, and again to take it off. Edit changes it in the Catalog.";
+    var there = list().map(function (e) { return e.name.trim().toLowerCase(); }), top = resEl.scrollTop;
+    resEl.innerHTML = hits.map(function (s) {
+      var on = there.indexOf(s.name.toLowerCase()) >= 0;
+      return '<div class="res-row"><button type="button" class="res" data-add="' + esc(s.id) + '" aria-pressed="' + on + '">' + (on ? "✓ " : "") + "<b>" + esc(s.name) + "</b> <span>" + [esc(s.medium), s.edited ? "edited" : ""].filter(Boolean).join(", ") + "<br>" +
+        s.lines.map(function (l) { return esc((l.n + " " + l.p).trim()); }).join(", ") + '</span></button><button type="button" class="btn-small" data-edit="' + esc(s.id) + '" aria-label="Edit ' + esc(s.name) + '">Edit</button></div>';
+    }).join("") || (SETTINGS.length ? "" : '<p class="hint">The Catalog is empty. Write your own, then save it here.</p>');
+    resEl.scrollTop = top;
   }
-  [find, findKind, afford].forEach(function (el) { el.addEventListener("input", results); });
-  $("#results").addEventListener("click", function (e) {
-    var b = e.target.closest("[data-add]"); if (!b) return;
-    var x = fromList(byName(b.dataset.add), state);
-    if (state.kind === "one") state.one = x; else state.items.push(x);
-    all();
+  [find, findKind, afford].forEach(function (el) { el.addEventListener("input", function () { resEl.scrollTop = 0; results(); }); });
+  function refocus(attr, id) { [].forEach.call(resEl.querySelectorAll("[data-" + attr + "]"), function (b) { if (b.dataset[attr] === id) b.focus({ preventScroll: true }); }); }
+  resEl.addEventListener("click", function (e) {
+    var ed = e.target.closest("[data-edit]"), b = e.target.closest("[data-add]");
+    if (ed) { openDraft(byId(ed.dataset.edit)); return; }
+    if (!b) return;
+    var s = byId(b.dataset.add);
+    if (state.kind === "one") state.one = fromList(s, state);
+    else if (b.getAttribute("aria-pressed") === "true") state.items = state.items.filter(function (x) { return !same(x.name, s.name); });
+    else state.items.push(fromList(s, state));
+    all(); refocus("add", s.id);
   });
-  $("#add-own").addEventListener("click", function () { state.items.push(entry()); all(); items.lastElementChild.querySelector('[data-f="name"]').focus(); });
+  $("#add-own").addEventListener("click", function () {
+    if (state.kind === "one") state.one = entry(); else state.items.push(entry());
+    all(); items.lastElementChild.querySelector('[data-f="name"]').focus();
+  });
+
+  /* ---------- Editing an entry in the Catalog itself ---------- */
+  function openDraft(s) {
+    draft = { id: s.id, top: resEl.scrollTop, edited: s.edited, was: bare(s), name: s.name, medium: s.medium, blurb: s.blurb, colour: s.colour || COLOUR_OF[s.medium] || "none",
+      lines: s.lines.map(function (l) { return { n: l.n, p: String(l.p), c: l.c, was: l.n }; }) };
+    resEl.hidden = true; catEl.hidden = false; drawDraft();
+    catEl.querySelector('[data-d="name"]').focus({ preventScroll: true }); catEl.scrollIntoView({ block: "nearest" });
+  }
+  function drawDraft() {
+    var d = draft;
+    catEl.innerHTML = '<div class="it"><div class="it-top"><span>Editing ' + esc(d.was.name) + ' in the Catalog</span></div><div class="grid">' +
+      '<div class="field wide"><label>Name<input type="text" data-d="name" value="' + esc(d.name) + '"></label></div>' +
+      '<div class="field"><label>Kind (optional)<input type="text" data-d="medium" value="' + esc(d.medium) + '"></label></div>' +
+      '<div class="field"><label>Colour<select data-d="colour">' + COLOURS.map(function (o) { return opt(o[0], o[1], d.colour); }).join("") + "</select></label></div>" +
+      '<div class="field wide"><label>Description (optional)<textarea data-d="blurb" rows="3">' + esc(d.blurb) + '</textarea></label></div></div><div class="lines">' +
+      d.lines.map(function (l, j) {
+        return '<div class="ln" data-j="' + j + '"><input type="text" data-dl="n" value="' + esc(l.n) + '" placeholder="What it is" aria-label="What it is"><input type="text" data-dl="p" value="' + esc(l.p) + '" placeholder="Price" aria-label="Price" class="price">' +
+          (state.cur2.trim() ? '<select data-dl="c" aria-label="Currency">' + opt("cp", state.cur1, l.c) + opt("tt", state.cur2, l.c) + "</select>" : "") +
+          '<button type="button" class="icon-btn" data-do="delline" title="Delete this line" aria-label="Delete this line">×</button></div>';
+      }).join("") + '</div><div class="bar"><button type="button" class="btn-small" data-do="addline">+ Line</button></div><div class="bar"><button type="button" class="btn" data-do="save">Save</button><button type="button" class="btn-ghost" data-do="cancel">Cancel</button>' +
+      (d.edited ? '<button type="button" class="btn-ghost" data-do="original">Put the original back</button>' : "") + '<button type="button" class="btn-ghost danger" data-do="delete">Delete from the Catalog</button></div><p class="hint bad" id="cat-bad" aria-live="polite"></p></div>';
+  }
+  catEl.addEventListener("input", function (e) {
+    var el = e.target;
+    if (el.dataset.d) draft[el.dataset.d] = el.value;
+    if (el.dataset.dl) draft.lines[Number(el.closest(".ln").dataset.j)][el.dataset.dl] = el.value;
+  });
+  function closeDraft() {
+    var d = draft; draft = null; catEl.hidden = true; catEl.innerHTML = ""; resEl.hidden = false;
+    kinds(); all(); if (d) { resEl.scrollTop = d.top; refocus("edit", d.id); }
+  }
+  /* a copy on the shelf follows the Catalog, unless it was changed by hand there */
+  function follow(old, now, lines) {
+    var moved = {};
+    lines.forEach(function (l) {
+      if (l.was == null) return;
+      var a = key(old, { n: l.was }), b = key(now, l); moved[b] = a;
+    });
+    var bought = clone(state.bought);
+    Object.keys(moved).forEach(function (b) { if (b !== moved[b] && state.bought[moved[b]]) { delete bought[moved[b]]; } });
+    Object.keys(moved).forEach(function (b) { if (b !== moved[b] && state.bought[moved[b]]) { bought[b] = 1; } });
+    state.bought = bought;
+    function update(x) {
+      var here = cleanSetting({ name: x.name, medium: x.kind, colour: x.colour, blurb: x.blurb, lines: x.lines });
+      if (!here || JSON.stringify(here) !== JSON.stringify(old)) return x;
+      var y = fromList(now, state);
+      y.lines.forEach(function (l) { x.lines.forEach(function (o) { if (moved[key(now, l)] === key(old, o)) l.on = o.on; }); });
+      return y;
+    }
+    state.items = state.items.map(update); state.one = update(state.one);
+  }
+  catEl.addEventListener("click", function (e) {
+    var b = e.target.closest("[data-do]"); if (!b) return;
+    var a = b.dataset.do, d = draft, say = $("#cat-status");
+    if (a === "addline" || a === "delline") {
+      if (a === "addline") d.lines.push({ n: "", p: "", c: "cp" }); else d.lines.splice(Number(b.closest(".ln").dataset.j), 1);
+      drawDraft(); if (a === "addline") catEl.querySelector(".ln:last-child input").focus();
+      return;
+    }
+    if (a === "save" || a === "original") {
+      var s = a === "save" ? cleanSetting(d) : cleanSetting(builtIn(d.id.slice(2)));
+      if (!s) { $("#cat-bad").textContent = "It needs a name."; return; }
+      var twin = SETTINGS.filter(function (x) { return x.id !== d.id && same(x.name, s.name); })[0];
+      if (twin) { $("#cat-bad").textContent = "The Catalog already has " + twin.name + ". Pick another name."; return; }
+      putSetting(d.id, s); follow(d.was, s, a === "save" ? d.lines : s.lines.map(function (l, j) { return { n: l.n, was: s.lines.length === d.was.lines.length ? d.was.lines[j].n : l.n }; }));
+      flash(say, a === "save" ? "Saved " + s.name + "." : "The original " + s.name + " is back.");
+    }
+    if (a === "delete") {
+      if (!b.dataset.armed) { b.dataset.armed = "1"; b.textContent = "Click again to delete it"; return; }
+      putSetting(d.id, null); flash(say, "Deleted " + d.was.name + ".");
+    }
+    closeDraft();
+  });
+  $("#cat-copy").addEventListener("click", function () { copy("[\n" + SETTINGS.map(function (s) { return JSON.stringify(bare(s)); }).join(",\n") + "\n]\n", $("#cat-status")); });
+  $("#cat-load").addEventListener("click", function () {
+    var L = null, say = $("#cat-status"); try { L = JSON.parse($("#cat-in").value); } catch (e) { L = null; }
+    L = Array.isArray(L) ? L.map(cleanSetting).filter(Boolean) : [];
+    if (!L.length) { flash(say, "That isn't a list copied from here. Nothing was changed."); return; }
+    changes = { base: false, edits: {}, own: L }; saveList(); draft = null; closeDraft(); $("#cat-in").value = ""; flash(say, "Loaded " + L.length + ".");
+  });
 
   /* ---------- Typing ---------- */
   topEl.addEventListener("input", function (e) {
@@ -613,6 +953,12 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
     state[w] = String(Math.round((have - cost) * 100) / 100); l.own = true; l.on = true; remember(x, l);
     return ["ok", "Bought " + [x.name, l.n].filter(Boolean).join(", ") + ". " + cur + ": " + have + " → " + state[w] + "."];
   }
+  function keep(x) {
+    var old = byName(x.name), s = cleanSetting({ name: x.name, medium: x.kind, colour: x.colour, blurb: x.blurb, lines: x.lines });
+    if (!s) return ["bad", "Give it a name first."];
+    putSetting(old ? old.id : "", s); kinds();
+    return ["ok", s.name + (old ? " is updated in the Catalog." : " is in the Catalog now.")];
+  }
   $(".ed").addEventListener("click", function (e) {
     var b = e.target.closest("[data-act]"); if (!b) return;
     var a = b.dataset.act, msg = null, ln = b.closest(".ln"), j = ln ? Number(ln.dataset.j) : 0;
@@ -626,6 +972,7 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
       if (a === "addline") x.lines.push(line());
       if (a === "delline") x.lines.splice(j, 1);
       if (a === "buy") msg = buy(x, x.lines[j]);
+      if (a === "keep") msg = keep(x);
     }
     all();
     if (msg) { note.className = "hint " + msg[0]; note.textContent = msg[1]; note.scrollIntoView({ block: "nearest" }); }
@@ -658,6 +1005,8 @@ textarea.paste { font: 12.5px/1.45 var(--f-mono); min-height: 110px; }
   }
   armed($("#example-btn"), "Load the example", function () { state = Object.assign(exampleState(), { kind: state.kind, look: state.look }); });
   armed($("#clear-btn"), "Clear", function () { state = Object.assign(emptyState(), { kind: state.kind, look: state.look }); });
+  armed($("#cat-empty"), "Start with an empty list", function () { changes = { base: false, edits: {}, own: [] }; saveList(); draft = null; closeDraft(); });
+  armed($("#cat-reset"), "Put the original list back", function () { changes = noChanges(); saveList(); draft = null; closeDraft(); });
   all();
 })();
 </script>

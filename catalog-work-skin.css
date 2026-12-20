@@ -13,7 +13,11 @@
 
    WHAT'S IN HERE
    1. The boxes, in the first look: Rental shelf
-   2. The other looks: Glass panel, Terminal, Mail order, Pixel shop
+   2. The other looks: Glass panel, Terminal, Mail order, Pixel shop,
+      Receipt, Game cartridge, Arcade cabinet, Blueprint, Trading card,
+      Grimoire, Notice board, Black market, Vending machine, Museum
+      label, Phone app. Each starts at its own heading, so you can cut
+      the ones you don't use.
    3. The file
    ===================================================================== */
 
@@ -68,7 +72,7 @@
 /* =====================================================================
    2. THE OTHER LOOKS
    ===================================================================== */
-.tof-l-glass.tof-case::after, .tof-l-term.tof-case::after, .tof-l-mail.tof-case::after, .tof-l-pixel.tof-case::after { display: none; }
+.tof-l-glass.tof-case::after, .tof-l-term.tof-case::after, .tof-l-mail.tof-case::after, .tof-l-pixel.tof-case::after, .tof-l-cart.tof-case::after, .tof-l-blue.tof-case::after, .tof-l-card.tof-case::after, .tof-l-grim.tof-case::after, .tof-l-board.tof-case::after, .tof-l-black.tof-case::after, .tof-l-vend.tof-case::after, .tof-l-museum.tof-case::after, .tof-l-app.tof-case::after { display: none; }
 
 /* ---------- Glass panel: a window only they can see ---------- */
 .tof-l-glass { background-color: #0c1a2c; background-image: linear-gradient(180deg, #14304c 0%, #0c1a2c 45%, #091320 100%); color: #dceefa; border: 1px solid #3f7fa8; border-radius: 2px; box-shadow: 0 0 14px rgba(84, 190, 240, 0.35); font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
@@ -133,6 +137,187 @@
 .tof-l-pixel .tof-owned { padding: 0; border: 0; color: #a3a9d6; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-weight: normal; letter-spacing: 0; transform: none; }
 .tof-l-pixel.tof-case::before { display: none; }
 .tof-l-pixel.tof-balance { border: 4px solid #f4f4f4; }
+
+
+/* ---------- Receipt: till paper with a torn edge and a barcode ---------- */
+.tof-l-receipt { position: relative; max-width: 24em; margin-bottom: 2.6em; overflow: visible; background-color: #f4f3ec; color: #26241f; border: 0; border-radius: 0; box-shadow: none; font-family: "Courier New", Courier, monospace; }
+.tof-l-receipt::after { content: ""; position: absolute; top: 100%; left: 0; right: 0; width: auto; height: 9px; margin: 0; background-image: linear-gradient(135deg, #f4f3ec 50%, transparent 50%), linear-gradient(225deg, #f4f3ec 50%, transparent 50%); background-size: 12px 9px; }
+.tof-l-receipt .tof-sign { padding: 1.1em 1.1em 0.7em; background-color: transparent; color: #26241f; border-bottom: 2px dashed #26241f; font-family: "Courier New", Courier, monospace; }
+.tof-l-receipt .tof-sign .tof-title { color: #26241f; text-align: center; font-size: 1.3em; font-style: normal; letter-spacing: 0.12em; }
+.tof-l-receipt .tof-points { justify-content: center; }
+.tof-l-receipt .tof-points strong { color: #26241f; font-size: 1em; }
+.tof-l-receipt .tof-tape { padding: 0.7em 1.1em 0.2em; border-top: 0; }
+.tof-l-receipt .tof-tape::before, .tof-l-receipt.tof-case::before { display: none; }
+.tof-l-receipt .tof-name { font-family: "Courier New", Courier, monospace; font-size: 1em; text-transform: uppercase; }
+.tof-l-receipt .tof-kind { color: #5f5b50; }
+.tof-l-receipt .tof-line { margin-top: 0; padding-top: 0; border-top: 0; }
+.tof-l-receipt .tof-price { font-weight: normal; }
+.tof-l-receipt .tof-owned { padding: 0; border: 0; color: #26241f; font-family: "Courier New", Courier, monospace; letter-spacing: 0; transform: none; }
+.tof-l-receipt .tof-tape:last-child::after, .tof-l-receipt.tof-case .tof-line:last-child::after { content: ""; display: block; flex: 0 0 100%; width: 100%; height: 2.6em; margin: 1.2em 0 0.6em; background-image: repeating-linear-gradient(90deg, #26241f 0, #26241f 2px, transparent 2px, transparent 5px, #26241f 5px, #26241f 6px, transparent 6px, transparent 8px, #26241f 8px, #26241f 11px, transparent 11px, transparent 13px); }
+
+/* ---------- Game cartridge: grey plastic, coloured labels ---------- */
+.tof-l-cart { background-color: #a3a3a9; background-image: linear-gradient(180deg, #b9b9bf 0%, #a3a3a9 30%, #8c8c93 100%); color: #222226; border: 1px solid #65656c; border-radius: 10px 10px 4px 4px; font-family: Arial, Helvetica, sans-serif; }
+.tof-l-cart.tof-shelf { padding: 0 1em 1em; }
+.tof-l-cart .tof-sign { margin: 0 -1em; padding: 0.8em 1.2em 0.8em; background-color: transparent; background-image: repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.13) 0, rgba(0, 0, 0, 0.13) 3px, transparent 3px, transparent 9px); color: #222226; border-bottom: 0; }
+.tof-l-cart .tof-sign .tof-title { color: #222226; text-shadow: 0 1px 0 #d8d8dd; }
+.tof-l-cart .tof-points strong { color: #7a120c; }
+.tof-l-cart .tof-tape { margin-top: 0.7em; padding: 1.25em 1em 0.8em; background-color: #f6f4ec; border: 1px solid #65656c; border-radius: 5px; overflow: hidden; }
+.tof-l-cart .tof-tape::before { right: 0; bottom: auto; width: auto; height: 0.75em; background-image: none; border-right: 0; }
+.tof-l-cart .tof-name { font-family: Arial, Helvetica, sans-serif; }
+.tof-l-cart .tof-kind { color: #5c5c63; }
+.tof-l-cart .tof-line { border-top: 1px solid #cfcdc4; }
+.tof-l-cart.tof-case { background-color: #f6f4ec; background-image: none; border: 1.2em solid #a3a3a9; border-top-width: 2.2em; border-radius: 14px 14px 4px 4px; box-shadow: 0 0 0 1px #65656c, 0 3px 8px rgba(0, 0, 0, 0.4); }
+
+/* ---------- Arcade cabinet: black screen, neon edge ---------- */
+.tof-l-arcade { background-color: #07060f; background-image: linear-gradient(180deg, #1a0b33 0%, #07060f 40%); color: #f2ecff; border: 3px solid #ff3fb4; border-radius: 12px; box-shadow: 0 0 16px rgba(255, 63, 180, 0.6), inset 0 0 18px rgba(64, 224, 255, 0.25); font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-arcade .tof-sign { background-color: transparent; border-bottom: 2px solid #40e0ff; font-family: "Lucida Console", Monaco, "Courier New", monospace; }
+.tof-l-arcade .tof-sign .tof-title { color: #40e0ff; text-align: center; font-style: normal; letter-spacing: 0.12em; text-shadow: 0 0 10px #40e0ff; }
+.tof-l-arcade .tof-points { justify-content: center; }
+.tof-l-arcade .tof-points strong { color: #ffe84a; }
+.tof-l-arcade .tof-tape { padding-left: 1.5em; border-top: 1px solid #3a2560; }
+.tof-l-arcade .tof-tape::before { width: 5px; background-image: none; border-right: 0; filter: brightness(170%); }
+.tof-l-arcade .tof-name { color: #ff7fd0; font-family: "Lucida Console", Monaco, "Courier New", monospace; text-transform: uppercase; }
+.tof-l-arcade .tof-kind { color: #a796d6; }
+.tof-l-arcade .tof-line { border-top: 0; padding-top: 0; }
+.tof-l-arcade .tof-price { color: #ffe84a; font-weight: normal; }
+.tof-l-arcade .tof-owned { border: 1px solid #5dff8f; color: #5dff8f; font-family: "Lucida Console", Monaco, "Courier New", monospace; font-size: 0.85em; transform: none; }
+.tof-l-arcade.tof-case::before { height: 5px; filter: brightness(170%); }
+.tof-l-arcade.tof-shelf::after, .tof-l-arcade.tof-case::after { content: "INSERT COIN"; display: block; width: auto; height: auto; margin: 0.9em 0 0; padding: 0 0 0.8em; background-image: none; color: #ffe84a; font-size: 0.85em; letter-spacing: 0.25em; text-align: center; text-shadow: 0 0 8px #ffe84a; }
+.tof-l-arcade.tof-case::after { padding: 0; }
+
+/* ---------- Blueprint: white lines on blue grid paper ---------- */
+.tof-l-blue { background-color: #1c4c86; background-image: linear-gradient(0deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px); background-size: 18px 18px; color: #eaf3ff; border: 5px solid #1c4c86; border-radius: 0; box-shadow: inset 0 0 0 2px #eaf3ff, 0 3px 10px rgba(0, 0, 0, 0.35); font-family: "Courier New", Courier, monospace; }
+.tof-l-blue .tof-sign { background-color: transparent; border-bottom: 2px solid #eaf3ff; font-family: "Courier New", Courier, monospace; }
+.tof-l-blue .tof-sign .tof-title { color: #ffffff; font-size: 1.25em; font-style: normal; letter-spacing: 0.2em; }
+.tof-l-blue .tof-points strong { color: #ffffff; }
+.tof-l-blue .tof-tape { padding-left: 1em; border-top: 1px solid rgba(234, 243, 255, 0.7); }
+.tof-l-blue .tof-tape::before, .tof-l-blue.tof-case::before { display: none; }
+.tof-l-blue .tof-name { font-family: "Courier New", Courier, monospace; font-size: 1.15em; letter-spacing: 0.08em; text-transform: uppercase; }
+.tof-l-blue .tof-kind { color: #b9d4f5; }
+.tof-l-blue .tof-line { border-top: 1px dashed rgba(234, 243, 255, 0.5); }
+.tof-l-blue .tof-owned { border: 1px solid #ffffff; border-radius: 0; color: #ffffff; font-family: "Courier New", Courier, monospace; font-size: 0.9em; transform: none; }
+
+/* ---------- Trading card: a coloured frame with a name bar and text box ---------- */
+.tof-l-card { background-color: #26262e; color: #221d18; border: 1px solid #0f0f13; border-radius: 12px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-card.tof-shelf { display: flex; flex-wrap: wrap; max-width: 46em; padding: 0 0.6em 1em; }
+.tof-l-card .tof-sign { flex: 1 1 100%; box-sizing: border-box; background-color: transparent; border-bottom: 0; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-card .tof-sign .tof-title { color: #f0dfae; font-style: normal; text-transform: none; }
+.tof-l-card .tof-points { color: #e9e6de; }
+.tof-l-card .tof-points strong { color: #f0cf6a; }
+.tof-l-card .tof-tape { z-index: 0; flex: 1 1 15em; box-sizing: border-box; min-width: 0; margin: 0.5em 0.4em 0; padding: 0.6em; border: 3px solid #0f0f13; border-radius: 11px; overflow: hidden; }
+.tof-l-card .tof-tape::before, .tof-l-card.tof-case::before { z-index: -1; top: 0; right: 0; bottom: 0; left: 0; width: auto; height: auto; border-right: 0; background-image: linear-gradient(150deg, rgba(255, 255, 255, 0.45) 0%, transparent 35%, rgba(0, 0, 0, 0.25) 60%, rgba(255, 255, 255, 0.2) 100%); }
+.tof-l-card .tof-name { padding: 0.2em 0.6em; background-color: #f5eedb; border: 1px solid #3b3225; border-radius: 8px; font-family: Georgia, "Times New Roman", Times, serif; font-size: 1.1em; }
+.tof-l-card .tof-kind { margin: 0.4em 0 0.5em; padding: 0.15em 0.75em; background-color: #e5dabd; border: 1px solid #3b3225; border-radius: 8px; color: #3b3225; font-style: italic; }
+.tof-l-card .tof-line { margin-top: 0; padding: 0.35em 0.7em; background-color: #f5eedb; border-top: 1px solid #cdbf9b; }
+.tof-l-card.tof-case { z-index: 0; max-width: 24em; padding: 0.8em; border: 8px solid #0f0f13; border-radius: 16px; background-color: #26262e; }
+.tof-l-card.tof-case .tof-blurb { margin: 0; padding: 0.8em 0.8em 1em; background-color: #f5eedb; }
+
+/* ---------- Grimoire: old parchment and dark red ink ---------- */
+.tof-l-grim { background-color: #e3cf9f; background-image: radial-gradient(ellipse at 50% 45%, #f0e0b6 0%, #e3cf9f 55%, #b8955a 100%); color: #33200f; border: 5px double #6d1a12; border-radius: 3px; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.tof-l-grim .tof-sign { margin: 0 1em; padding: 1em 0 0.6em; background-color: transparent; color: #33200f; border-bottom: 1px solid #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; }
+.tof-l-grim .tof-sign .tof-title { color: #6d1a12; text-align: center; font-size: 1.8em; font-style: normal; font-weight: normal; letter-spacing: 0.08em; text-transform: none; }
+.tof-l-grim .tof-sign .tof-title strong { font-weight: normal; }
+.tof-l-grim .tof-points { justify-content: center; font-style: italic; }
+.tof-l-grim .tof-points strong { color: #6d1a12; font-style: normal; }
+.tof-l-grim .tof-tape { margin: 0 1em; padding: 0.8em 0 0.9em; border-top: 1px solid rgba(109, 26, 18, 0.45); }
+.tof-l-grim .tof-sign + .tof-tape { border-top: 0; }
+.tof-l-grim .tof-tape::before, .tof-l-grim.tof-case::before { display: none; }
+.tof-l-grim .tof-name { color: #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 1.3em; }
+.tof-l-grim .tof-kind { color: #5d4324; font-style: italic; }
+.tof-l-grim .tof-line { border-top: 1px dotted #8a6a3a; }
+.tof-l-grim .tof-owned { border: 1px solid #6d1a12; border-radius: 50%; padding: 0 0.9em; color: #6d1a12; font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif; font-size: 0.9em; }
+.tof-l-grim .tof-blurb::first-letter { float: left; padding: 0.05em 0.1em 0 0; color: #6d1a12; font-size: 2.9em; line-height: 0.85; }
+
+/* ---------- Notice board: paper pinned to wood ---------- */
+.tof-l-board { background-color: #7b5230; background-image: repeating-linear-gradient(180deg, rgba(40, 22, 8, 0.5) 0, rgba(40, 22, 8, 0.5) 2px, transparent 2px, transparent 52px), linear-gradient(90deg, rgba(40, 22, 8, 0.25) 0%, transparent 30%, rgba(40, 22, 8, 0.2) 70%, transparent 100%); color: #2c2013; border: 6px solid #4a2e17; border-radius: 4px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board.tof-shelf { display: flex; flex-wrap: wrap; align-items: flex-start; max-width: 46em; padding: 0 0.7em 1.2em; }
+.tof-l-board .tof-sign { flex: 1 1 100%; box-sizing: border-box; margin: 0.8em 0.4em 0.2em; background-color: #3b2412; border: 2px solid #26160a; border-radius: 4px; font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board .tof-sign .tof-title { color: #f0d9a8; text-align: center; font-style: normal; text-transform: none; }
+.tof-l-board .tof-points { justify-content: center; color: #f3e6cb; }
+.tof-l-board .tof-points strong { color: #ffcf70; }
+.tof-l-board .tof-tape { flex: 1 1 14.5em; box-sizing: border-box; min-width: 0; margin: 1em 0.5em 0; padding: 1.5em 1em 0.9em; background-color: #f1e4c3; border-top: 0; box-shadow: 1px 3px 6px rgba(20, 10, 2, 0.6); transform: rotate(-0.8deg); }
+.tof-l-board .tof-tape:nth-child(odd) { background-color: #f7efda; transform: rotate(0.9deg); }
+.tof-l-board .tof-tape::before, .tof-l-board.tof-case::before { top: 0.4em; right: auto; bottom: auto; left: 50%; width: 0.85em; height: 0.85em; margin-left: -0.4em; background-image: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, 0.8) 0%, transparent 40%); border: 0; border-radius: 50%; box-shadow: 1px 3px 3px rgba(0, 0, 0, 0.5); }
+.tof-l-board .tof-name { font-family: Georgia, "Times New Roman", Times, serif; }
+.tof-l-board .tof-kind { font-style: italic; }
+.tof-l-board.tof-case { padding-top: 1.9em; background-color: #f1e4c3; background-image: none; border: 12px solid #7b5230; box-shadow: 0 0 0 2px #4a2e17, 0 3px 8px rgba(0, 0, 0, 0.4); }
+
+/* ---------- Black market: a bare dark page, red text ---------- */
+.tof-l-black { background-color: #0b0b0c; color: #b9b9b9; border: 1px solid #3d1512; border-radius: 0; box-shadow: none; font-family: Consolas, "Courier New", Courier, monospace; }
+.tof-l-black .tof-sign { background-color: #150808; border-bottom: 1px solid #ff3b30; font-family: Consolas, "Courier New", Courier, monospace; }
+.tof-l-black .tof-sign .tof-title { color: #ff3b30; font-size: 1.25em; font-style: normal; text-transform: lowercase; }
+.tof-l-black .tof-sign .tof-title::before { content: "// "; }
+.tof-l-black .tof-points strong { color: #ffffff; font-size: 1em; }
+.tof-l-black .tof-tape { padding-left: 1em; border-top: 1px solid #2a2a2c; }
+.tof-l-black .tof-tape::before, .tof-l-black.tof-case::before { display: none; }
+.tof-l-black .tof-name { color: #ffffff; font-family: Consolas, "Courier New", Courier, monospace; font-size: 1.1em; font-weight: normal; }
+.tof-l-black .tof-name::before { content: "[+] "; color: #ff3b30; }
+.tof-l-black .tof-kind { color: #8a8a8a; }
+.tof-l-black .tof-line { margin-top: 0.1em; padding-top: 0; border-top: 0; }
+.tof-l-black .tof-price { color: #ff5a50; font-weight: normal; }
+.tof-l-black .tof-owned { padding: 0; border: 0; color: #8a8a8a; font-family: Consolas, "Courier New", Courier, monospace; font-weight: normal; letter-spacing: 0; text-decoration: line-through; text-transform: lowercase; transform: none; }
+
+/* ---------- Vending machine: numbered slots behind glass ---------- */
+.tof-l-vend { background-color: #b3232b; background-image: linear-gradient(90deg, #8d161d 0%, #c93640 12%, #b3232b 88%, #7f1218 100%); color: #1d2328; border: 2px solid #5e0c11; border-radius: 10px; font-family: Arial, Helvetica, sans-serif; }
+.tof-l-vend.tof-shelf { display: flex; flex-wrap: wrap; max-width: 46em; padding: 0 0.7em 1em; }
+.tof-l-vend .tof-sign { flex: 1 1 100%; box-sizing: border-box; margin: 0.8em 0.35em 0.2em; background-color: #0a120c; border: 2px solid #5e0c11; border-radius: 4px; color: #a9d8b4; font-family: "Courier New", Courier, monospace; }
+.tof-l-vend .tof-sign .tof-title { color: #6cff8f; font-size: 1.25em; font-style: normal; letter-spacing: 0.1em; }
+.tof-l-vend .tof-points strong { color: #6cff8f; }
+.tof-l-vend .tof-tape { flex: 1 1 11.5em; box-sizing: border-box; min-width: 0; margin: 0.6em 0.35em 0; padding: 0.8em 0.8em 1.3em; background-color: #eef3f6; background-image: linear-gradient(120deg, #ffffff 0%, #e3eaee 45%, #f6f9fb 46%, #dfe7ec 100%); border: 1px solid #5e0c11; border-radius: 4px; overflow: hidden; }
+.tof-l-vend .tof-tape::before { top: auto; right: 0; width: auto; height: 0.55em; background-image: none; border-right: 0; }
+.tof-l-vend .tof-tape::after { content: "A0"; position: absolute; top: 0.6em; right: 0.6em; padding: 0 0.45em; background-color: #14191d; border-radius: 3px; color: #ffd84a; font-family: "Courier New", Courier, monospace; font-weight: bold; }
+.tof-l-vend .tof-tape:nth-child(2)::after { content: "A1"; }
+.tof-l-vend .tof-tape:nth-child(3)::after { content: "A2"; }
+.tof-l-vend .tof-tape:nth-child(4)::after { content: "A3"; }
+.tof-l-vend .tof-tape:nth-child(5)::after { content: "B1"; }
+.tof-l-vend .tof-tape:nth-child(6)::after { content: "B2"; }
+.tof-l-vend .tof-tape:nth-child(7)::after { content: "B3"; }
+.tof-l-vend .tof-tape:nth-child(8)::after { content: "C1"; }
+.tof-l-vend .tof-tape:nth-child(9)::after { content: "C2"; }
+.tof-l-vend .tof-tape:nth-child(10)::after { content: "C3"; }
+.tof-l-vend .tof-tape:nth-child(11)::after { content: "D1"; }
+.tof-l-vend .tof-tape:nth-child(12)::after { content: "D2"; }
+.tof-l-vend .tof-tape:nth-child(13)::after { content: "D3"; }
+.tof-l-vend .tof-tape:nth-child(n+14)::after { display: none; }
+.tof-l-vend .tof-name { padding-right: 2.4em; font-family: Arial, Helvetica, sans-serif; font-size: 1.1em; }
+.tof-l-vend .tof-kind { color: #55616a; }
+.tof-l-vend .tof-line { border-top: 1px solid #c2ccd3; }
+.tof-l-vend .tof-price { color: #9a151d; }
+.tof-l-vend.tof-case { background-color: #eef3f6; background-image: linear-gradient(120deg, #ffffff 0%, #e3eaee 45%, #f6f9fb 46%, #dfe7ec 100%); border: 12px solid #b3232b; border-radius: 10px; box-shadow: 0 0 0 2px #5e0c11, 0 3px 8px rgba(0, 0, 0, 0.4); }
+.tof-l-vend.tof-balance { background-color: #0a120c; background-image: none; border: 4px solid #b3232b; border-radius: 6px; color: #a9d8b4; font-family: "Courier New", Courier, monospace; }
+
+/* ---------- Museum label: a quiet white card ---------- */
+.tof-l-museum { background-color: #fcfcfa; color: #2b2b2b; border: 1px solid #d5d5d0; border-radius: 0; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25); font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.tof-l-museum.tof-shelf { padding: 0.6em 1.4em 1em; }
+.tof-l-museum .tof-sign { padding: 1em 0 1.1em; background-color: transparent; color: #666666; border-bottom: 0; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.tof-l-museum .tof-sign .tof-title { color: #2b2b2b; font-size: 1.5em; font-style: normal; font-weight: normal; letter-spacing: 0; text-transform: none; }
+.tof-l-museum .tof-sign .tof-title strong { font-weight: normal; }
+.tof-l-museum .tof-points { color: #666666; font-size: 0.88em; }
+.tof-l-museum .tof-points strong { color: #2b2b2b; font-size: 1em; }
+.tof-l-museum .tof-tape { padding: 1em 0 1.1em; border-top: 1px solid #d5d5d0; }
+.tof-l-museum .tof-tape::before, .tof-l-museum.tof-case::before { display: none; }
+.tof-l-museum .tof-name { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 1.1em; }
+.tof-l-museum .tof-kind { color: #666666; font-size: 0.92em; font-style: italic; }
+.tof-l-museum .tof-line { border-top: 0; padding-top: 0; font-size: 0.9em; }
+.tof-l-museum .tof-price { font-weight: normal; }
+.tof-l-museum .tof-owned { padding: 0; border: 0; color: #666666; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-style: italic; font-weight: normal; letter-spacing: 0; text-transform: none; transform: none; }
+.tof-l-museum.tof-case { max-width: 26em; padding: 1.8em 1.8em 1.6em; }
+
+/* ---------- Phone app: rounded cards and price buttons ---------- */
+.tof-l-app { background-color: #eeeef3; color: #1b1b1f; border: 1px solid #c9c9d1; border-radius: 24px; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-app.tof-shelf { max-width: 28em; padding: 0 0.8em 1em; }
+.tof-l-app .tof-sign { padding: 1.1em 0.5em 0.3em; background-color: transparent; color: #5b5b64; border-bottom: 0; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; }
+.tof-l-app .tof-sign .tof-title { color: #1b1b1f; font-size: 1.7em; font-style: normal; letter-spacing: 0; text-transform: none; }
+.tof-l-app .tof-points strong { color: #0a5fd6; }
+.tof-l-app .tof-tape { margin-top: 0.7em; padding: 0.9em 1em 1em 4.3em; background-color: #ffffff; border-top: 0; border-radius: 16px; }
+.tof-l-app .tof-tape::before { top: 0.95em; bottom: auto; left: 0.9em; width: 2.6em; height: 2.6em; background-image: linear-gradient(160deg, rgba(255, 255, 255, 0.45) 0%, transparent 60%); border-right: 0; border-radius: 11px; }
+.tof-l-app .tof-name { font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-size: 1.1em; font-weight: 600; }
+.tof-l-app .tof-kind { color: #6b6b75; }
+.tof-l-app .tof-line { align-items: center; margin-top: 0.45em; padding-top: 0; border-top: 0; }
+.tof-l-app .tof-price { padding: 0.1em 0.8em; background-color: #e3eeff; border-radius: 99px; color: #0a55c0; font-size: 0.92em; font-weight: 600; }
+.tof-l-app .tof-owned { padding: 0.1em 0.8em; background-color: #e2f5e7; border: 0; border-radius: 99px; color: #14692c; font-family: "Segoe UI", "Helvetica Neue", Roboto, Arial, sans-serif; font-size: 0.92em; font-weight: 600; letter-spacing: 0; text-transform: none; transform: none; }
+.tof-l-app.tof-case { max-width: 26em; padding: 1.2em 1.3em 1.3em; background-color: #ffffff; border: 1px solid #c9c9d1; border-radius: 24px; }
+.tof-l-app.tof-balance { border-radius: 99px; }
 
 
 /* =====================================================================
